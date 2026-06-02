@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>What was that sound on the plane? | FlightPal</title>
+<meta name="description" content="Pick the flight phase and the noise or feeling that worried you. Get a calm, plain-English explanation of every normal plane sound. Free, no signup.">
+<meta property="og:title" content="What was that sound on the plane?">
+<meta property="og:description" content="Decode every normal plane noise and sensation, by flight phase. Calm explanations from a pilot and a psychologist. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryflightpal.com/tools/plane-sound-decoder">
+<meta property="og:image" content="https://tryflightpal.com/images/tools/plane-sound-decoder-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What was that sound on the plane?">
+<meta name="twitter:description" content="Pick the phase and the noise. Get a calm explanation of every routine plane sound. Free.">
+<meta name="twitter:image" content="https://tryflightpal.com/images/tools/plane-sound-decoder-og.png">
+<link rel="canonical" href="https://tryflightpal.com/tools/plane-sound-decoder">
+<link rel="icon" href="https://tryflightpal.com/favicon.ico">
+<link rel="apple-touch-icon" href="https://tryflightpal.com/apple-touch-icon.png">
+<style>
+:root {
+  --purple: #635BFF;
+  --purple-light: #7B74FF;
+  --purple-dark: #4A42CC;
+  --purple-bg: rgba(99, 91, 255, 0.08);
+  --purple-bg-mid: rgba(99, 91, 255, 0.15);
+  --orange: #FF9D2E;
+  --orange-light: #FFB35E;
+  --cream: #f5f0eb;
+  --white: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a5a;
+  --text-muted: #6b7280;
+  --text-on-purple: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 28px;
+  --page-pad: 20px;
+  --content-max: 480px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text-primary);background:var(--cream);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+.header{position:sticky;top:0;z-index:100;height:56px;background:var(--white);display:flex;align-items:center;justify-content:center;padding:0 var(--page-pad);box-shadow:var(--shadow-sm)}
+.header-logo{font-size:20px;font-weight:700;color:var(--purple);letter-spacing:-0.3px}
+
+.trust-strip{min-height:28px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px var(--page-pad);font-size:11px;color:var(--text-muted);letter-spacing:0.1px;text-align:center;line-height:1.4}
+.trust-strip .dot{display:inline-block;width:3px;height:3px;background:var(--purple);border-radius:50%;margin:0 6px;vertical-align:middle;opacity:.5}
+
+.hero{background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 70%,#ede0f0 85%,#d4b8e8 100%);padding:32px var(--page-pad) 36px;text-align:center}
+.hero-inner{max-width:var(--content-max);margin:0 auto}
+.hero h1{font-size:26px;font-weight:700;line-height:1.2;color:var(--text-primary);letter-spacing:-0.4px;margin-bottom:8px}
+.hero-sub{font-size:15px;line-height:1.45;color:var(--text-secondary);max-width:360px;margin:0 auto 16px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:var(--purple-bg);border-radius:var(--radius-pill);font-size:12px;font-weight:500;color:var(--purple);margin-bottom:8px}
+.hero-badge .badge-dot{width:3px;height:3px;background:var(--purple);border-radius:50%;opacity:.5}
+
+/* Mode tabs: Sounds vs Crew phrases */
+.mode-tabs{display:flex;gap:6px;max-width:var(--content-max);margin:0 auto 16px;background:var(--white);padding:5px;border-radius:var(--radius-pill);box-shadow:var(--shadow-sm)}
+.mode-tab{flex:1;padding:10px 8px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--text-secondary);text-align:center;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.mode-tab.active{background:var(--purple);color:var(--text-on-purple)}
+
+/* Phase chips */
+.phase-row{max-width:var(--content-max);margin:0 auto}
+.phase-label{display:block;font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;text-align:left}
+.phase-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+.phase-chip{padding:9px 14px;background:var(--white);border:2px solid transparent;border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--text-secondary);box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,color .15s}
+.phase-chip:active{background:var(--purple-bg)}
+.phase-chip.selected{border-color:var(--purple);background:var(--purple-bg);color:var(--purple)}
+
+/* Sound list */
+.section{padding:0 var(--page-pad);margin-bottom:16px}
+.section-inner{max-width:var(--content-max);margin:0 auto}
+.list-intro{font-size:13px;color:var(--text-muted);text-align:center;margin:14px auto 10px;max-width:var(--content-max)}
+.sound-list{max-width:var(--content-max);margin:0 auto}
+.sound-item{width:100%;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:14px 16px;margin-bottom:8px;display:flex;align-items:center;gap:12px;text-align:left;-webkit-tap-highlight-color:transparent;transition:box-shadow .15s,transform .1s;border:1.5px solid transparent}
+.sound-item:active{transform:scale(.99)}
+.sound-item.selected{border-color:var(--purple)}
+.sound-icon{font-size:18px;width:24px;text-align:center;flex-shrink:0;opacity:.85}
+.sound-title{flex:1;font-size:15px;font-weight:600;color:var(--text-primary);line-height:1.3}
+.sound-q{display:block;font-size:12px;color:var(--text-muted);font-weight:400;margin-top:2px;line-height:1.35}
+.sound-chev{font-size:16px;color:var(--text-muted);flex-shrink:0}
+
+/* Result card */
+.results{display:none}
+.results.visible{display:block}
+.answer-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);border-top:4px solid var(--purple)}
+.answer-tag{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--purple);background:var(--purple-bg);padding:3px 10px;border-radius:var(--radius-pill);margin-bottom:12px}
+.answer-q{font-size:21px;font-weight:700;color:var(--text-primary);letter-spacing:-.3px;line-height:1.25;margin-bottom:16px}
+.answer-block{margin-bottom:16px}
+.answer-block:last-child{margin-bottom:0}
+.answer-h{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:5px}
+.answer-p{font-size:15px;line-height:1.6;color:var(--text-secondary)}
+.answer-p strong{color:var(--text-primary)}
+.routine-pill{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:6px 14px;background:rgba(99,91,255,.06);border:1.5px solid rgba(99,91,255,.2);border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--purple)}
+.reframe{margin-top:18px;padding:14px 16px;background:var(--purple-bg);border-left:3px solid var(--purple);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.reframe .answer-h{color:var(--purple)}
+.reframe .answer-p{color:var(--text-secondary);font-style:italic}
+.attribution{margin-top:14px;font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:7px;line-height:1.4}
+.attribution .av{width:22px;height:22px;border-radius:50%;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+
+.share-row{display:flex;justify-content:center;padding:12px 0 4px}
+.share-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--white);border:1.5px solid rgba(0,0,0,.08);border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--text-secondary);box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent}
+.share-btn:active{border-color:var(--purple);color:var(--purple)}
+.share-btn.copied{border-color:var(--purple);color:var(--purple)}
+
+/* Crew phrase glossary */
+.crew-item{background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px;margin-bottom:8px;max-width:var(--content-max)}
+.crew-phrase{font-size:15px;font-weight:700;color:var(--purple);margin-bottom:4px;letter-spacing:-.1px}
+.crew-phrase::before{content:'\201C'}
+.crew-phrase::after{content:'\201D'}
+.crew-meaning{font-size:14px;line-height:1.55;color:var(--text-secondary)}
+
+/* Reality callout */
+.reality-callout{max-width:var(--content-max);margin:0 auto 16px;padding:14px 18px;background:rgba(99,91,255,0.05);border:1px solid rgba(99,91,255,0.15);border-radius:var(--radius-md);font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.reality-callout strong{color:var(--purple);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+
+/* Anxious-now callout */
+.anxious-callout{max-width:var(--content-max);margin:0 auto 16px;padding:14px 16px;background:rgba(255,157,46,0.06);border:1px solid rgba(255,157,46,0.2);border-radius:var(--radius-md);font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.anxious-callout strong{color:#c77a1a;display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+
+/* CBT coping card */
+.coping-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);border-left:4px solid var(--purple)}
+.coping-card h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.coping-headline{font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:20px;line-height:1.35;letter-spacing:-.2px}
+.coping-section{margin-bottom:20px}
+.coping-section:last-child{margin-bottom:0}
+.coping-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:6px}
+.coping-text{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.breathing-visual{display:flex;align-items:center;gap:16px;margin-top:14px;padding:16px;background:var(--purple-bg);border-radius:var(--radius-md)}
+.breath-circle{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--purple);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--purple);flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.breath-circle:active{background:var(--purple-bg-mid)}
+.breath-circle.active{animation:breathe 19s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(1)}21%{transform:scale(1.3);background:rgba(99,91,255,.12)}58%{transform:scale(1.3)}100%{transform:scale(1)}}
+.breath-steps{font-size:13px;color:var(--text-muted);line-height:1.45}
+
+/* Transparency disclosure */
+.transparency{max-width:var(--content-max);margin:14px auto 0;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.transparency-toggle{width:100%;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;font-size:13px;font-weight:600;color:var(--text-secondary);text-align:left;-webkit-tap-highlight-color:transparent}
+.transparency-toggle .chev{font-size:14px;color:var(--text-muted);transition:transform .2s}
+.transparency-toggle.open .chev{transform:rotate(90deg)}
+.transparency-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.transparency-body.open{max-height:1200px}
+.transparency-body-inner{padding:0 16px 16px;font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.transparency-body-inner h3{font-size:11px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 4px}
+.transparency-body-inner h3:first-child{margin-top:4px}
+.transparency-body-inner p{margin-bottom:6px}
+.transparency-body-inner strong{color:var(--text-primary)}
+
+/* Why different */
+.why-different{background:var(--white);max-width:var(--content-max);margin:0 auto 16px;padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);text-align:center}
+.why-different h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.why-different .lead{font-size:17px;color:var(--text-primary);font-weight:600;margin-bottom:8px;line-height:1.4;letter-spacing:-.2px}
+.why-different p{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+
+/* Email capture */
+.email-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);max-width:var(--content-max);margin:0 auto}
+.email-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:6px}
+.email-headline{font-size:18px;font-weight:600;color:var(--text-primary);line-height:1.35;letter-spacing:-.2px;margin-bottom:6px}
+.email-sub{font-size:14px;line-height:1.5;color:var(--text-secondary);margin-bottom:16px}
+.email-form{display:flex;flex-direction:column;gap:10px}
+.field-input{width:100%;height:52px;padding:0 16px;background:var(--cream);border:2px solid transparent;border-radius:var(--radius-md);color:var(--text-primary);font-size:16px;font-weight:500;outline:none;transition:border-color .2s;-webkit-tap-highlight-color:transparent}
+.field-input:focus{border-color:var(--purple)}
+.field-input::placeholder{color:#a0a5b0;font-weight:400}
+.field-input.invalid{border-color:var(--orange)}
+.check-btn{width:100%;height:56px;background:var(--purple);border:none;border-radius:var(--radius-md);color:var(--text-on-purple);font-size:16px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.check-btn:active{background:var(--purple-dark);transform:scale(.98)}
+.check-btn:disabled{opacity:.5}
+.email-err{font-size:13px;color:#c77a1a;font-weight:500;display:none}
+.email-err.visible{display:block}
+.email-success{font-size:15px;font-weight:600;color:var(--purple);text-align:center;padding:8px 0}
+
+/* Quiz CTA */
+.cta-section{background:linear-gradient(180deg,var(--cream) 0%,#ede0f0 40%,#d4b8e8 70%,#c4a8e0 100%);padding:40px var(--page-pad);text-align:center}
+.cta-inner{max-width:var(--content-max);margin:0 auto}
+.cta-heading{font-size:22px;font-weight:700;color:var(--text-primary);line-height:1.3;letter-spacing:-.2px;margin-bottom:8px}
+.cta-sub{font-size:15px;color:var(--text-secondary);line-height:1.5;margin-bottom:24px}
+.cta-button{display:inline-block;height:56px;line-height:56px;padding:0 36px;background:var(--purple);color:var(--text-on-purple);text-decoration:none;border-radius:var(--radius-md);font-weight:600;font-size:16px;box-shadow:var(--shadow-md);-webkit-tap-highlight-color:transparent}
+.cta-button:active{background:var(--purple-dark)}
+.cta-note{margin-top:12px;font-size:12px;color:var(--text-muted)}
+
+/* FAQ */
+.faq-section{max-width:var(--content-max);margin:0 auto;padding:8px var(--page-pad) 0}
+.faq-section h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px;text-align:center}
+.faq-item{background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:18px;margin-bottom:10px}
+.faq-q{font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:7px;line-height:1.35;letter-spacing:-.1px}
+.faq-a{font-size:14px;line-height:1.6;color:var(--text-secondary)}
+.faq-a strong{color:var(--text-primary)}
+
+/* Disclaimer + new search */
+.disclaimer{font-size:12px;color:var(--text-muted);text-align:center;padding:24px var(--page-pad);line-height:1.45;max-width:var(--content-max);margin:0 auto}
+.new-search-row{text-align:center;padding:0 0 32px}
+.new-search-btn{height:48px;padding:0 28px;background:var(--white);border:2px solid var(--purple);border-radius:var(--radius-md);color:var(--purple);font-size:15px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.new-search-btn:active{background:var(--purple);color:var(--text-on-purple)}
+</style>
+</head>
+<body>
+<div class="header"><div class="header-logo">FlightPal</div></div>
+<div class="trust-strip">Explanations reviewed against FAA operations and Boeing/Airbus flight manuals <span class="dot"></span> Captain Ken Myers, 27-year pilot</div>
+
+<div class="hero" id="heroSection">
+  <div class="hero-inner">
+    <h1>What was that sound on the plane?</h1>
+    <p class="hero-sub">Pick the part of the flight, then the noise or feeling that caught you off guard. Get a calm, plain-English answer. Free, no signup.</p>
+    <div class="hero-badge"><span class="badge-dot"></span>Every sound here is routine and expected</div>
+
+    <div class="mode-tabs">
+      <div class="mode-tab active" id="tabSounds" data-view="sounds">Sounds &amp; feelings</div>
+      <div class="mode-tab" id="tabCrew" data-view="crew">What did the crew say?</div>
+    </div>
+
+    <div class="phase-row" id="phaseRow">
+      <span class="phase-label">Where were you in the flight?</span>
+      <div class="phase-chips" id="phaseChips"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOUNDS VIEW -->
+<div id="soundsView">
+  <p class="list-intro" id="listIntro"></p>
+  <div class="section"><div class="section-inner"><div class="sound-list" id="soundList"></div></div></div>
+
+  <div class="results" id="results">
+    <div class="section" style="padding-top:8px"><div class="section-inner"><div class="answer-card" id="answerCard"></div></div></div>
+    <div class="share-row"><button class="share-btn" id="shareBtn">&#128203; Share this answer</button></div>
+    <div class="section"><div class="section-inner"><div class="reality-callout" id="realityCallout"></div></div></div>
+    <div class="anxious-callout" id="anxiousCallout" style="display:none"></div>
+
+    <div class="section"><div class="section-inner"><div class="coping-card" id="copingCard"></div></div></div>
+
+    <div class="section"><div class="section-inner"><div class="why-different">
+      <h2>Why we built this differently</h2>
+      <p class="lead">Other sites give you one long article. We let you decode the exact sound that worried you.</p>
+      <p>A sound is scariest in the half second before you know what it is. Naming it ahead of time takes away its power. That is why we built a decoder you can scroll on the jet bridge, not a wall of text you read once and forget.</p>
+    </div></div></div>
+
+    <div class="section"><div class="section-inner">
+      <div class="email-card">
+        <div class="email-label">Optional</div>
+        <div class="email-headline">Want the full sound cheat sheet to read at the gate?</div>
+        <p class="email-sub">We will email you the complete list of normal plane sounds and feelings, by flight phase, so you can skim it before you board. No spam, unsubscribe anytime.</p>
+        <form id="emailForm" class="email-form" novalidate>
+          <input class="field-input" type="email" id="emailInput" placeholder="you@email.com" autocomplete="email" inputmode="email" required>
+          <div class="email-err" id="emailErr">Please enter a valid email address.</div>
+          <button class="check-btn" type="submit" id="emailBtn">Email me the cheat sheet</button>
+        </form>
+        <div class="email-success" id="emailSuccess" hidden>Done. Check your inbox in a minute or two.</div>
+      </div>
+    </div></div>
+
+    <div class="cta-section"><div class="cta-inner">
+      <div class="cta-heading">Naming the sounds is step one. FlightPal walks you through the rest.</div>
+      <div class="cta-sub">A 30-day self-help program built on the same kinds of techniques therapists use, for a fraction of what most people spend trying to feel calmer in the air.</div>
+      <a href="https://tryflightpal.com/quiz?utm_source=tool&utm_medium=plane-sound-decoder&utm_campaign=free-tools" class="cta-button">Take the 2-minute quiz</a>
+      <div class="cta-note">10 questions. No signup required. Free.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- CREW VIEW -->
+<div id="crewView" style="display:none">
+  <p class="list-intro" id="crewIntro"></p>
+  <div class="section"><div class="section-inner"><div id="crewList"></div></div></div>
+  <div class="cta-section"><div class="cta-inner">
+    <div class="cta-heading">The crew sounds calm because, to them, this is routine. You can get there too.</div>
+    <div class="cta-sub">FlightPal teaches you the same kinds of techniques therapists use to build flight confidence in about 10 minutes a day.</div>
+    <a href="https://tryflightpal.com/quiz?utm_source=tool&utm_medium=plane-sound-decoder&utm_campaign=free-tools" class="cta-button">Take the 2-minute quiz</a>
+    <div class="cta-note">10 questions. No signup required. Free.</div>
+  </div></div>
+</div>
+
+<!-- ALWAYS-VISIBLE: transparency + FAQ + disclaimer -->
+<div class="section" style="margin-top:8px"><div class="section-inner">
+  <div class="transparency">
+    <button class="transparency-toggle" id="trToggle">
+      <span>How accurate is this?</span>
+      <span class="chev">&rsaquo;</span>
+    </button>
+    <div class="transparency-body" id="trBody">
+      <div class="transparency-body-inner">
+        <h3>What this is good at</h3>
+        <p>These are the everyday sounds and sensations a passenger notices on a normal flight, explained the way a pilot or cabin crew member would explain them. The mechanics here are standard across modern jets and described in publicly available FAA materials and aircraft operating manuals.</p>
+        <h3>What it cannot do</h3>
+        <p>It cannot hear your specific flight. Aircraft types vary, and the exact pitch or timing of a sound differs between a Boeing and an Airbus, or even between seats. Think of this as calibration, not a live readout of your flight. The goal is simple. A sound you already have a name for cannot ambush you.</p>
+        <h3>The truth either way</h3>
+        <p>The sounds on a plane are the sounds of a complex machine doing exactly what it was built to do, monitored the whole time by a trained crew. <strong>None of the noises on this list are signs of trouble. They are the soundtrack of a normal flight.</strong></p>
+        <h3>If reading this is making you more anxious</h3>
+        <p>That is anticipatory anxiety, and it is completely normal. You can close this tab and come back when you feel calmer. The calming techniques below work whether you read every sound or none of them.</p>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="faq-section">
+  <h2>People also ask</h2>
+  <div class="faq-item">
+    <div class="faq-q">Why does the plane drop after takeoff?</div>
+    <div class="faq-a"><strong>It is not dropping. It is easing off.</strong> A minute or two after takeoff, pilots reduce engine power from the high setting used for liftoff to a quieter climb setting. This is a standard noise-abatement and fuel step. The change in sound and the slight reduction in how hard you feel pressed into your seat can feel like sinking, but the plane is still climbing the whole time. The FAA describes this routine power reduction in its noise-abatement departure procedures.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What are all the sounds on a plane?</div>
+    <div class="faq-a"><strong>Almost all of them come from a short, predictable list.</strong> Engine power changes, the landing gear retracting and extending, the flaps and slats moving for takeoff and landing, the hydraulic power transfer unit (the rhythmic bark some people call the barking dog), the air-conditioning packs at the gate, cabin chimes, and the rumble of spoilers and reverse thrust on landing. This decoder lists them by flight phase so you can match what you heard.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Why do planes make weird noises?</div>
+    <div class="faq-a"><strong>Because a jet is a large machine with many moving parts that you sit very close to.</strong> Motors move the flaps and gear, hydraulic pumps keep pressure up, and the engines change power as the flight progresses. You hear these systems clearly because the cabin is quiet between them. Every one of these sounds happens on every normal flight. Crews hear them on every trip and expect them.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is that sound normal?</div>
+    <div class="faq-a"><strong>If it is on this list, yes.</strong> The sounds passengers notice are the routine workings of the aircraft. Turbulence is a comfort issue, never a safety one, and the mechanical sounds are simply systems doing their job. Uncomfortable is not unsafe. When you can name a sound before it happens, it stops feeling like a surprise.</div>
+  </div>
+</div>
+
+<div class="disclaimer">This decoder describes the common sounds and sensations of normal commercial flight, based on publicly available FAA operations materials and standard Boeing and Airbus operating procedures. It is general education, not a description of your specific aircraft. Your flight crew monitors every system continuously and follows standard procedures on every flight. Turbulence is a comfort issue, never a safety one. Flying remains the safest form of long-distance travel.</div>
+
+<div class="new-search-row"><button class="new-search-btn" id="newSearchBtn">Decode another sound</button></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does the plane drop after takeoff?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is not dropping. A minute or two after takeoff, pilots reduce engine power from the high setting used for liftoff to a quieter climb setting. This is a standard noise-abatement and fuel step. The change in sound and the slight reduction in how hard you feel pressed into your seat can feel like sinking, but the plane is still climbing the whole time. The FAA describes this routine power reduction in its noise-abatement departure procedures."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are all the sounds on a plane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Almost all of them come from a short, predictable list. Engine power changes, the landing gear retracting and extending, the flaps and slats moving for takeoff and landing, the hydraulic power transfer unit that some people call the barking dog, the air-conditioning packs at the gate, cabin chimes, and the rumble of spoilers and reverse thrust on landing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do planes make weird noises?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because a jet is a large machine with many moving parts that you sit very close to. Motors move the flaps and gear, hydraulic pumps keep pressure up, and the engines change power as the flight progresses. You hear these systems clearly because the cabin is quiet between them. Every one of these sounds happens on every normal flight."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is that sound normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If it is one of the common passenger-noticed sounds, yes. The sounds passengers notice are the routine workings of the aircraft. Turbulence is a comfort issue, never a safety one, and the mechanical sounds are simply systems doing their job. When you can name a sound before it happens, it stops feeling like a surprise."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+const $=id=>document.getElementById(id);
+const EMAIL_ENDPOINT="/api/subscribe"; // TODO: wire to Resend
+const TOOL_NAME="plane-sound-decoder";
+
+const PHASES=["Taxi","Takeoff","Climb","Cruise","Descent","Landing"];
+
+// Each sound: id, phase, icon, title, q (the user's question), what, why, routine (one line), feel, reframe, by (optional attribution)
+const SOUNDS=[
+  // TAXI
+  {id:"pack-whoosh",phase:"Taxi",icon:"💨",title:"A loud whoosh of air at the gate",
+   q:"Why is there a loud rush of air when I sit down on the plane?",
+   what:"That steady rush of air is the air-conditioning packs starting up to cool, heat, and pressurize the cabin before pushback.",
+   why:"On the ground the cabin air comes either from a small engine in the tail called the APU or from a ground air unit. When it switches on you get a sudden whoosh and the cabin fills with moving air.",
+   routine:"Happens on every flight, before every pushback.",
+   feel:"A sudden rush of air, sometimes a faint mist from the vents on a humid day. The mist is just water condensing, not smoke.",
+   reframe:"The first sound of the flight is just the plane making the air comfortable for you."},
+  {id:"taxi-bumps",phase:"Taxi",icon:"🛣️",title:"Bumping and rattling while taxiing",
+   q:"Why is the plane bumping and rattling as it moves to the runway?",
+   what:"The taxiways and runways have seams, painted lines, and centerline lights, and the landing gear rolls over all of them.",
+   why:"A jet has no soft car suspension. You feel every joint in the pavement directly through the wheels, so slow taxiing can feel surprisingly bumpy and loud.",
+   routine:"Standard on every taxi, at every airport.",
+   feel:"A series of firm thuds and a rumble that fades the moment the wheels leave the ground.",
+   reframe:"The bumpiest part of many flights is the part still on the ground."},
+  {id:"taxi-whine",phase:"Taxi",icon:"⚙️",title:"A rising electric whine before moving",
+   q:"What is the high whine I hear before the plane starts moving?",
+   what:"That climbing whine is the engines spooling up from idle, plus hydraulic and electrical systems coming fully online for departure.",
+   why:"Pilots run through their checklists and bring systems up to full power for takeoff. The pitch rises as the big fans in the engines speed up.",
+   routine:"Part of the normal pre-takeoff sequence every time.",
+   feel:"A rising hum or whine that settles into a steady roar as you line up.",
+   reframe:"That whine is the sound of the crew getting everything ready, in order, the same way they do every day."},
+
+  // TAKEOFF
+  {id:"gear-clunk-up",phase:"Takeoff",icon:"🔧",title:"A big clunk or thud shortly after liftoff",
+   q:"What is the loud clunk a few seconds after the plane leaves the ground?",
+   what:"That clunk is the landing gear retracting. The wheels fold up into the body and wings, and the gear doors close over them with a solid thud.",
+   why:"Once the plane is safely climbing, the gear comes up to reduce drag. The wheels are heavy, so they lock into place with a noticeable bump and thump.",
+   routine:"Happens on every takeoff, usually within the first 30 seconds of being airborne.",
+   feel:"A firm clunk, sometimes two, often with a brief whir of motors and a change in wind noise as the doors close.",
+   reframe:"That clunk means everything went right. The wheels are tucked away because the plane is flying.",
+   by:"ken"},
+  {id:"power-reduction",phase:"Takeoff",icon:"🔉",title:"The plane feels like it slows or sinks after takeoff",
+   q:"Why does the plane drop or slow down right after takeoff?",
+   what:"It is not dropping. A minute or so after liftoff the pilots ease the engines back from full takeoff power to a quieter climb power setting. The plane keeps climbing the whole time.",
+   why:"Takeoff uses extra thrust for a short burst. Once safely up, reducing power is standard for noise abatement over neighborhoods and for engine wear. Less push back into your seat can feel like sinking even though the nose is still pointed up.",
+   routine:"This power reduction happens on essentially every flight. The FAA publishes the noise-abatement procedures that call for it.",
+   feel:"The engine roar softens, and the pressure holding you into your seat eases. Many people describe a floating or sinking feeling for a moment.",
+   reframe:"This is the single most searched plane feeling, and the answer is always the same. The plane is easing off, not falling. You are still going up.",
+   by:"ken"},
+  {id:"flaps-retract",phase:"Takeoff",icon:"🛩️",title:"A whirring and a shudder as the wing changes shape",
+   q:"What is the whirring and rumble from the wing after takeoff?",
+   what:"The flaps and slats, the panels that extend from the wing for takeoff, are sliding back in now that the plane has enough speed to fly on the clean wing.",
+   why:"Flaps give extra lift at low speed. Once climbing, they are no longer needed, so motors pull them back in stages. You hear the motors whir and feel a gentle shudder as the airflow over the wing changes.",
+   routine:"Standard step on every climb out.",
+   feel:"A mechanical whir, a soft rumble, and a small change in the ride as the wing reshapes.",
+   reframe:"You are watching the wing do exactly what it is designed to do, in the right order, at the right time."},
+
+  // CLIMB
+  {id:"ding-chimes",phase:"Climb",icon:"🔔",title:"Ding-dong chimes from the cabin speakers",
+   q:"What do the ding-dong chimes on the plane mean?",
+   what:"The chimes are the crew talking to each other and to passengers. They signal things like reaching 10,000 feet, the seatbelt sign changing, or a call between cabin crew.",
+   why:"Aircraft use simple tone signals so the crew can coordinate without shouting down the aisle. A single chime is often just the seatbelt sign, or a flight attendant answering an intercom.",
+   routine:"You will hear several chimes on every flight. They are routine crew communication.",
+   feel:"A pleasant single or double tone, sometimes followed by a cabin announcement.",
+   reframe:"The chimes are not alarms. They are the crew quietly running a well-rehearsed routine."},
+  {id:"ear-pressure",phase:"Climb",icon:"👂",title:"Ears popping and pressure building",
+   q:"Why do my ears pop and feel blocked as the plane climbs?",
+   what:"As the plane climbs, the cabin air pressure gradually lowers to a comfortable level. Your ears adjust to the change, which causes the pop and the blocked feeling.",
+   why:"The cabin is pressurized so you are never breathing thin high-altitude air, but the pressure still changes a little as you go up and down. The tube that balances pressure in your ears opens with a pop.",
+   routine:"Completely normal on every climb and descent for nearly everyone.",
+   feel:"Fullness or muffled hearing, then a small pop as it clears. Swallowing, yawning, or chewing gum helps.",
+   reframe:"Popping ears are proof the pressurization system is doing its job and keeping you comfortable."},
+  {id:"engine-rpm-changes",phase:"Climb",icon:"🔊",title:"The engines change pitch up and down",
+   q:"Why do the engines keep changing pitch during the climb?",
+   what:"The pilots and the autothrottle adjust engine power as the plane climbs through different altitudes and air densities.",
+   why:"Climbing is not done at one fixed power setting. The engines are nudged up and down to hold the right speed and climb rate, so the pitch of the hum rises and falls.",
+   routine:"Normal throughout every climb.",
+   feel:"The hum gets a little louder or softer, sometimes in small steps.",
+   reframe:"Changing engine sound is the crew flying the plane, not the plane losing power."},
+
+  // CRUISE
+  {id:"float-sink-turb",phase:"Cruise",icon:"☁︎",title:"A floating or sinking feeling in the bumps",
+   q:"Why does it feel like the plane drops or floats in turbulence?",
+   what:"Turbulence is moving air. When the plane passes through a pocket of rising or sinking air, you feel a brief lift or a brief drop, like a boat on small waves.",
+   why:"The air is not perfectly smooth, especially near clouds, mountains, or jet streams. The plane moves with the air a little, and your inner ear reads that as floating or dropping. The movement is usually a few feet, far less than it feels.",
+   routine:"Turbulence is expected on most flights and is built into how planes are designed and flown.",
+   feel:"A light floating or a quick dip, sometimes a jiggle in your stomach. The seatbelt sign may come on as a comfort precaution.",
+   reframe:"Turbulence is a comfort issue, never a safety one. Modern jets are built and tested to handle far more than any turbulence you will feel. Uncomfortable is not unsafe.",
+   by:"ken"},
+  {id:"ptu-bark",phase:"Cruise",icon:"🐶",title:"A rhythmic barking-dog sound",
+   q:"What is the barking-dog or honking sound on the plane?",
+   what:"On many Airbus jets that is the power transfer unit, often called the PTU. It is a small device that balances hydraulic pressure between systems, and it makes a rhythmic barking or honking sound when it runs.",
+   why:"The PTU kicks in when there is a pressure difference between hydraulic systems, often while parked, during taxi, or right after an engine change. It is a known and expected sound, not a fault.",
+   routine:"Very common on Airbus A320-family aircraft. Crews hear it routinely and expect it.",
+   feel:"A repeating woof-woof or honk, usually from under the floor near the middle of the cabin.",
+   reframe:"The barking dog is one of the most famous normal plane sounds. Once you know its name, it is almost friendly."},
+  {id:"wing-flex",phase:"Cruise",icon:"🛩️",title:"The wings visibly bending or flexing",
+   q:"Why are the wings bending up and down? Is that safe?",
+   what:"Wings are designed to flex. Bending lets them absorb gusts and bumps smoothly instead of fighting them, the way a tall building or a bridge is built to sway.",
+   why:"A flexible wing is a strong wing. Manufacturers bend test wings far past anything a flight produces before the aircraft is ever certified, well beyond the flexing you will ever see from your window.",
+   routine:"Visible wing flex is normal on every flight and increases gently in bumps.",
+   feel:"You may see the wingtip rise and fall a foot or more. This is the wing working exactly as engineered.",
+   reframe:"A wing that flexes is doing its job. A wing that could not bend would be the worrying one.",
+   by:"ken"},
+  {id:"cruise-quiet",phase:"Cruise",icon:"🔇",title:"The engines suddenly get quieter at cruise",
+   q:"Why did the engines get quieter once we leveled off?",
+   what:"Once the plane reaches cruising altitude and levels off, the engines settle into an efficient cruise power setting, which is lower and quieter than the climb.",
+   why:"Climbing takes more power than cruising. After level-off the pilots reduce thrust to maintain speed, so the cabin noticeably quiets down.",
+   routine:"Happens on every flight at top of climb.",
+   feel:"A clear drop in engine volume and a steadier, smoother ride.",
+   reframe:"Quiet at cruise means you have arrived at the easy, efficient part of the flight."},
+
+  // DESCENT
+  {id:"descent-power-back",phase:"Descent",icon:"🔉",title:"The engines go quiet as the plane starts down",
+   q:"Why do the engines go almost silent when the plane starts descending?",
+   what:"To come down, the pilots reduce engine power, sometimes close to idle, and let the plane glide down gradually. The cabin gets noticeably quieter.",
+   why:"Descending uses gravity, so less thrust is needed. The sudden quiet can feel unsettling if you expect engine noise, but low power is exactly how a planned descent works.",
+   routine:"Standard on every descent.",
+   feel:"The engine hum drops away, the nose tips gently down, and your ears may start to pop again.",
+   reframe:"Quiet engines on the way down are the plan working, not the engines quitting."},
+  {id:"spoiler-rumble",phase:"Descent",icon:"🌬️",title:"A sudden rumble or buffeting on the way down",
+   q:"What is the loud rumble and shaking during descent?",
+   what:"Those are the spoilers, also called speedbrakes, flat panels that rise up from the top of the wing to slow the plane and help it descend.",
+   why:"When the plane needs to lose speed or come down faster, the spoilers pop up and disturb the airflow over the wing on purpose. That creates a rumble and a light buffeting you can feel and hear.",
+   routine:"A normal tool pilots use on many descents and approaches.",
+   feel:"A rushing rumble and a gentle shudder through the cabin, ending as the panels stow.",
+   reframe:"The rumble is the plane slowing down on command, exactly when the crew wants it to."},
+  {id:"gear-clunk-down",phase:"Descent",icon:"🔧",title:"A loud thud and wind roar before landing",
+   q:"What is the loud thud and rush of wind a few minutes before landing?",
+   what:"That is the landing gear coming back down and locking into place, followed by the extra wind noise of the wheels hanging out in the airflow.",
+   why:"On approach the gear is lowered well before the runway so it has time to extend and lock. The wheels drop with a thud, and the open gear doors and tires add a loud rush of wind.",
+   routine:"Happens on every single landing.",
+   feel:"A solid clunk or two, a whir of motors, and a steady increase in wind noise that stays until touchdown.",
+   reframe:"Gear down and locked is one of the most reassuring sounds in flying. It means you are nearly home.",
+   by:"ken"},
+
+  // LANDING
+  {id:"flaps-extend",phase:"Landing",icon:"🛩️",title:"Whining and grinding from the wing on approach",
+   q:"What is the grinding and whining from the wing as we come in to land?",
+   what:"The flaps and slats are extending out from the wing again. They reshape the wing so it can fly safely at the slower speeds used for landing.",
+   why:"Motors drive the panels out in stages, and on some aircraft this makes a whirring, whining, or even grinding sound. Each stage adds lift so the plane can approach slowly and land gently.",
+   routine:"Standard on every approach and landing.",
+   feel:"A whir or grind, a small change in the ride, and the plane settling into a slower, steadier approach.",
+   reframe:"That grinding is the wing getting ready to set you down softly. It is supposed to make that noise."},
+  {id:"touchdown-bump",phase:"Landing",icon:"✈︎",title:"A firm bump or thump at touchdown",
+   q:"Why is the landing sometimes a firm bump instead of smooth?",
+   what:"A firm touchdown is often on purpose. On wet or short runways, pilots plant the wheels firmly to make sure the plane is solidly on the ground and the braking systems engage right away.",
+   why:"A so-called greaser landing is nice, but a positive, firm landing is sometimes the safer and more standard choice, especially in rain. The bump is the main wheels meeting the runway as designed.",
+   routine:"Both firm and soft landings are completely normal and trained for.",
+   feel:"A solid thump, sometimes a small bounce, then the nose lowers and the brakes and engines take over.",
+   reframe:"A firm landing is not a bad landing. It is often the deliberate, by-the-book one.",
+   by:"ken"},
+  {id:"reverse-thrust",phase:"Landing",icon:"🔊",title:"A sudden loud roar right after landing",
+   q:"What is the loud roar and rumble right after the wheels touch down?",
+   what:"That roar is reverse thrust. The engines redirect some of their power forward to help slow the plane down quickly after landing.",
+   why:"Along with the wheel brakes and the spoilers, reverse thrust helps the plane stop on the runway. It is loudest in the first few seconds after touchdown and then quickly fades as the plane slows.",
+   routine:"Used on most landings, every day.",
+   feel:"A sudden surge of engine noise and a firm push forward against your seatbelt, easing within seconds.",
+   reframe:"The loudest moment after landing is just the plane stopping, right on schedule."},
+  {id:"brake-spoiler-deploy",phase:"Landing",icon:"🌬️",title:"A bang and rumble across the wings at touchdown",
+   q:"What pops up on the wings the instant the plane lands?",
+   what:"The spoilers deploy fully across the top of the wings the moment the wheels touch, with a thump and a rumble.",
+   why:"On touchdown the spoilers spring up to kill the wing's lift, pressing the plane firmly onto its wheels so the brakes can work. They often deploy automatically, the instant the wheels sense the ground.",
+   routine:"Automatic on essentially every landing.",
+   feel:"A quick thump and rumble, often at the same moment as the reverse-thrust roar.",
+   reframe:"Those panels snapping up are the plane committing fully to the runway, exactly as designed."}
+];
+
+// Crew phrase glossary
+const CREW=[
+  {phrase:"Cross-check",meaning:"One crew member confirming another has completed a step. It is a teamwork habit that double-checks routine tasks like arming doors. It means the crew is being thorough, the way they are trained to be."},
+  {phrase:"Doors to arrival and crosscheck",meaning:"A standard call after landing telling the cabin crew to disarm the emergency slides now that the plane is safely at the gate, then confirm each other did it. It is the everyday on-arrival routine."},
+  {phrase:"Flaps to 30",meaning:"The pilot setting the wing flaps to a landing position. The number is just the flap setting. It tells you the crew is configuring the wing for a normal, slower landing approach."},
+  {phrase:"Ten thousand feet",meaning:"A routine altitude callout. Below 10,000 feet there is a quieter, more focused cockpit period, so you may hear a chime and the seatbelt sign as the plane climbs through or descends past it."},
+  {phrase:"Expect some chop",meaning:"A casual heads-up that the air may be a little bumpy. Chop is pilot shorthand for light turbulence. The relaxed wording tells you how routine it is to them."},
+  {phrase:"Cabin crew, prepare for landing",meaning:"A standard announcement asking flight attendants to secure the cabin and take their seats for landing. It happens on every flight and simply means you are getting close."},
+  {phrase:"Cleared to land",meaning:"Air traffic control giving the crew permission to land on the assigned runway. It is the normal final step of an approach and a sign everything is proceeding in order."},
+  {phrase:"Positive rate, gear up",meaning:"A takeoff callout confirming the plane is climbing, so the landing gear can be raised. This is the moment that produces the clunk you feel just after liftoff."},
+  {phrase:"V1, rotate",meaning:"Takeoff speed callouts. They tell the pilots when to commit to the takeoff and when to gently lift the nose. Pure routine, spoken on every departure."},
+  {phrase:"Holding short",meaning:"Waiting just before the runway until air traffic control clears the plane to enter. It is a normal, orderly part of every departure and keeps traffic spaced safely."}
+];
+
+const SEV_ANXIOUS=["power-reduction","float-sink-turb","spoiler-rumble","wing-flex"]; // sounds whose decode benefits from the anxiety safety valve
+
+let currentPhase=PHASES[0];
+let currentView="sounds";
+let lastSound=null;
+
+/* ---------- View + phase rendering ---------- */
+function renderPhaseChips(){
+  $('phaseChips').innerHTML=PHASES.map(p=>`<button class="phase-chip${p===currentPhase?' selected':''}" data-phase="${p}">${p}</button>`).join('');
+  $('phaseChips').querySelectorAll('.phase-chip').forEach(c=>c.addEventListener('click',()=>{
+    currentPhase=c.dataset.phase;
+    $('phaseChips').querySelectorAll('.phase-chip').forEach(x=>x.classList.toggle('selected',x.dataset.phase===currentPhase));
+    if(currentView==='sounds'){renderSoundList();$('results').classList.remove('visible');}
+    else{renderCrewList();}
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+}
+
+function renderSoundList(){
+  const list=SOUNDS.filter(s=>s.phase===currentPhase);
+  $('listIntro').textContent=`Tap the ${currentPhase.toLowerCase()} sound or feeling that caught your attention.`;
+  $('soundList').innerHTML=list.map(s=>`<button class="sound-item${lastSound&&lastSound.id===s.id?' selected':''}" data-id="${s.id}"><span class="sound-icon">${s.icon}</span><span class="sound-title">${s.title}<span class="sound-q">${s.q}</span></span><span class="sound-chev">&rsaquo;</span></button>`).join('');
+  $('soundList').querySelectorAll('.sound-item').forEach(el=>el.addEventListener('click',()=>selectSound(el.dataset.id,true)));
+}
+
+function renderCrewList(){
+  $('crewIntro').textContent='What the crew says, in plain language. Calm and competent, every time.';
+  $('crewList').innerHTML=CREW.map(c=>`<div class="crew-item"><div class="crew-phrase">${c.phrase}</div><div class="crew-meaning">${c.meaning}</div></div>`).join('');
+}
+
+function setView(v){
+  currentView=v;
+  $('tabSounds').classList.toggle('active',v==='sounds');
+  $('tabCrew').classList.toggle('active',v==='crew');
+  $('soundsView').style.display=v==='sounds'?'':'none';
+  $('crewView').style.display=v==='crew'?'':'none';
+  if(v==='sounds'){renderSoundList();}
+  else{renderCrewList();$('results').classList.remove('visible');}
+}
+
+$('tabSounds').addEventListener('click',()=>{setView('sounds');history.replaceState(null,'',location.pathname);});
+$('tabCrew').addEventListener('click',()=>{setView('crew');history.replaceState(null,'','?view=crew');});
+
+/* ---------- Select + render a sound answer ---------- */
+const ATTRIB={
+  ken:{av:'✈︎',name:'Captain Ken Myers, FlightPal pilot'}
+};
+
+function selectSound(id,scroll){
+  const s=SOUNDS.find(x=>x.id===id);
+  if(!s)return;
+  lastSound=s;
+  if(s.phase!==currentPhase){currentPhase=s.phase;$('phaseChips').querySelectorAll('.phase-chip').forEach(x=>x.classList.toggle('selected',x.dataset.phase===currentPhase));}
+  renderSoundList();
+  renderAnswer(s);
+  $('results').classList.add('visible');
+  history.replaceState(null,'',`?phase=${encodeURIComponent(s.phase)}&sound=${encodeURIComponent(s.id)}`);
+  if(scroll){const el=$('answerCard');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+}
+
+function renderAnswer(s){
+  let attribHtml='';
+  if(s.by&&ATTRIB[s.by]){const a=ATTRIB[s.by];attribHtml=`<div class="attribution"><span class="av">${a.av}</span><span>Explained by ${a.name}</span></div>`;}
+  $('answerCard').innerHTML=`
+    <div class="answer-tag">${s.phase} &middot; What was that sound</div>
+    <div class="answer-q">${s.q}</div>
+    <div class="answer-block"><div class="answer-h">What it is</div><div class="answer-p">${s.what}</div></div>
+    <div class="answer-block"><div class="answer-h">Why it happens</div><div class="answer-p">${s.why}</div></div>
+    <div class="answer-block"><div class="answer-h">Why it is routine</div><div class="routine-pill">&#10003; ${s.routine}</div></div>
+    <div class="answer-block"><div class="answer-h">What you will feel</div><div class="answer-p">${s.feel}</div></div>
+    <div class="reframe"><div class="answer-h">The reframe</div><div class="answer-p">${s.reframe}</div></div>
+    ${attribHtml}`;
+
+  // Reality callout (calibration, not safety language)
+  $('realityCallout').innerHTML='<strong>Reality check</strong>This is calibration, not a live readout of your flight. Aircraft differ, so the exact pitch and timing vary. The point is simple. A sound you can name ahead of time can no longer ambush you.';
+
+  // Anxiety safety valve for dread-prone decodes
+  const ac=$('anxiousCallout');
+  if(SEV_ANXIOUS.includes(s.id)){
+    ac.style.display='block';
+    ac.innerHTML='<strong>Feeling more anxious reading this?</strong>That is anticipatory anxiety. It is normal, and it passes. You can close this tab anytime and the calming technique below still works. Naming the sound is the win, even if you feel jittery doing it.';
+  } else {
+    ac.style.display='none';
+  }
+
+  renderCoping(s);
+}
+
+function renderCoping(s){
+  $('copingCard').innerHTML=`
+    <h2>Your Calm-Through-It Plan</h2>
+    <div class="coping-headline">A sound you can name can no longer ambush you. Here is how to ride out the next one.</div>
+    <div class="coping-section">
+      <div class="coping-label">Before the flight</div>
+      <div class="coping-text">Skim a few of these sounds for your phase before you board. You are not memorizing a test. You are pre-loading calm explanations so the moment a sound happens, your brain already has an answer ready instead of a question.</div>
+    </div>
+    <div class="coping-section">
+      <div class="coping-label">During the flight</div>
+      <div class="coping-text">When a sound surprises you, name it out loud in your head: "that is the gear," "that is the power easing back." Then slow your breathing. The 4-7-8 breath calms your nervous system in about a minute and a half.</div>
+      <div class="breathing-visual"><div class="breath-circle" id="breathCircle">4-7-8</div><div class="breath-steps">Tap the circle to practice now.<br>In for 4 &middot; Hold for 7 &middot; Out for 8</div></div>
+    </div>
+    <div class="coping-section">
+      <div class="coping-label">Remember</div>
+      <div class="coping-text">Every sound on this list happens on a normal flight, and the crew expects every one of them. Uncomfortable is not unsafe. The noises are the plane working, not the plane warning you.</div>
+    </div>`;
+  const bc=$('breathCircle');
+  if(bc)bc.addEventListener('click',()=>{bc.classList.toggle('active');bc.textContent=bc.classList.contains('active')?'...':'4-7-8';});
+}
+
+/* ---------- Share ---------- */
+$('shareBtn').addEventListener('click',()=>{
+  if(!lastSound)return;
+  const s=lastSound;
+  const url=`${location.origin}${location.pathname}?phase=${encodeURIComponent(s.phase)}&sound=${encodeURIComponent(s.id)}`;
+  const text=`${s.q}\n${s.reframe}`;
+  if(navigator.share){navigator.share({title:'What was that sound? | FlightPal',text:text,url:url}).catch(()=>{});}
+  else{navigator.clipboard.writeText(`${text}\n\n${url}`).then(()=>{
+    $('shareBtn').innerHTML='✓ Copied!';$('shareBtn').classList.add('copied');
+    setTimeout(()=>{$('shareBtn').innerHTML='📋 Share this answer';$('shareBtn').classList.remove('copied');},2000);
+  }).catch(()=>{});}
+});
+
+/* ---------- Transparency disclosure ---------- */
+$('trToggle').addEventListener('click',()=>{$('trToggle').classList.toggle('open');$('trBody').classList.toggle('open');});
+
+/* ---------- New search ---------- */
+$('newSearchBtn').addEventListener('click',()=>{
+  lastSound=null;
+  $('results').classList.remove('visible');
+  setView('sounds');
+  history.replaceState(null,'',location.pathname);
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- Email capture (client validate, POST to endpoint) ---------- */
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+$('emailForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const input=$('emailInput'),err=$('emailErr'),val=input.value.trim();
+  if(!validEmail(val)){input.classList.add('invalid');err.classList.add('visible');return;}
+  input.classList.remove('invalid');err.classList.remove('visible');
+  $('emailBtn').disabled=true;$('emailBtn').textContent='Sending...';
+  const payload={email:val,tool:TOOL_NAME,sound:lastSound?lastSound.id:null,phase:lastSound?lastSound.phase:currentPhase};
+  fetch(EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .catch(()=>{}) // graceful: never show a scary error to an anxious user
+    .finally(()=>{
+      $('emailForm').hidden=true;
+      $('emailSuccess').hidden=false;
+    });
+});
+
+/* ---------- Auto-load from URL params (shareable + SEO deep links) ---------- */
+(function init(){
+  renderPhaseChips();
+  const p=new URLSearchParams(location.search);
+  if(p.get('view')==='crew'){setView('crew');return;}
+  setView('sounds');
+  const phase=p.get('phase'),sound=p.get('sound');
+  if(phase&&PHASES.includes(phase)){currentPhase=phase;$('phaseChips').querySelectorAll('.phase-chip').forEach(x=>x.classList.toggle('selected',x.dataset.phase===currentPhase));renderSoundList();}
+  if(sound&&SOUNDS.find(s=>s.id===sound)){selectSound(sound,false);}
+})();
+
+</script>
+</body>
+</html>

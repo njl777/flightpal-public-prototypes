@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>What kind of scared are you? Fear of flying types quiz | FlightPal</title>
+<meta name="description" content="A free 60-second quiz that maps your fear of flying to one of six types and gives you the one thing that helps your type most. No signup.">
+<meta property="og:title" content="What kind of scared are you? Fear of flying types quiz">
+<meta property="og:description" content="Find out which of the six fear of flying types you are, and the one thing that helps your type most. Free, 60 seconds, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryflightpal.com/tools/fear-type-quiz">
+<meta property="og:image" content="https://tryflightpal.com/images/tools/fear-type-quiz-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What kind of scared are you? Fear of flying types quiz">
+<meta name="twitter:description" content="Six types of fear of flying. Which one are you? Free 60-second quiz, no signup.">
+<meta name="twitter:image" content="https://tryflightpal.com/images/tools/fear-type-quiz-og.png">
+<link rel="canonical" href="https://tryflightpal.com/tools/fear-type-quiz">
+<link rel="icon" href="https://tryflightpal.com/favicon.ico">
+<link rel="apple-touch-icon" href="https://tryflightpal.com/apple-touch-icon.png">
+<style>
+:root {
+  --purple: #635BFF;
+  --purple-light: #7B74FF;
+  --purple-dark: #4A42CC;
+  --purple-bg: rgba(99, 91, 255, 0.08);
+  --purple-bg-mid: rgba(99, 91, 255, 0.15);
+  --orange: #FF9D2E;
+  --orange-light: #FFB35E;
+  --cream: #f5f0eb;
+  --white: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a5a;
+  --text-muted: #6b7280;
+  --text-on-purple: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 28px;
+  --page-pad: 20px;
+  --content-max: 480px;
+  --sev-1: #7B74FF;
+  --sev-2: #635BFF;
+  --sev-3: #FFB35E;
+  --sev-4: #FF9D2E;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text-primary);background:var(--cream);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+a{color:var(--purple)}
+
+.header{position:sticky;top:0;z-index:100;height:56px;background:var(--white);display:flex;align-items:center;justify-content:center;padding:0 var(--page-pad);box-shadow:var(--shadow-sm)}
+.header-logo{font-size:20px;font-weight:700;color:var(--purple);letter-spacing:-0.3px}
+
+.trust-strip{min-height:28px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px var(--page-pad);font-size:11px;color:var(--text-muted);letter-spacing:0.1px;text-align:center;line-height:1.4}
+.trust-strip .dot{display:inline-block;width:3px;height:3px;background:var(--purple);border-radius:50%;margin:0 6px;vertical-align:middle;opacity:.5}
+
+.hero{background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 70%,#ede0f0 85%,#d4b8e8 100%);padding:32px var(--page-pad) 40px;text-align:center}
+.hero-inner{max-width:var(--content-max);margin:0 auto}
+.hero h1{font-size:26px;font-weight:700;line-height:1.2;color:var(--text-primary);letter-spacing:-0.4px;margin-bottom:8px}
+.hero-sub{font-size:15px;line-height:1.45;color:var(--text-secondary);max-width:360px;margin:0 auto 16px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:var(--purple-bg);border-radius:var(--radius-pill);font-size:12px;font-weight:500;color:var(--purple);margin-bottom:24px}
+.hero-badge .badge-dot{width:3px;height:3px;background:var(--purple);border-radius:50%;opacity:.5}
+
+.quiz-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);max-width:var(--content-max);margin:0 auto;text-align:left}
+
+.progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.progress-count{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--purple)}
+.progress-track{flex:1;height:6px;background:var(--cream);border-radius:3px;margin-left:14px;overflow:hidden}
+.progress-fill{height:100%;background:var(--purple);border-radius:3px;width:0;transition:width .3s ease}
+
+.q-text{font-size:20px;font-weight:700;line-height:1.3;letter-spacing:-.3px;color:var(--text-primary);margin-bottom:18px}
+.options{display:flex;flex-direction:column;gap:10px}
+.option{width:100%;text-align:left;padding:16px;min-height:44px;background:var(--cream);border:2px solid transparent;border-radius:var(--radius-md);font-size:15px;font-weight:500;line-height:1.4;color:var(--text-primary);-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.option:active{background:var(--purple-bg)}
+.option.selected{border-color:var(--purple);background:var(--purple-bg);color:var(--purple)}
+
+.quiz-nav{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.back-btn{font-size:14px;font-weight:600;color:var(--text-muted);padding:8px 4px;-webkit-tap-highlight-color:transparent}
+.back-btn:active{color:var(--purple)}
+.back-btn[hidden]{visibility:hidden}
+.quiz-hint{font-size:12px;color:var(--text-muted)}
+
+.intro-note{max-width:var(--content-max);margin:14px auto 0;text-align:center;font-size:13px;color:var(--text-muted);line-height:1.5}
+
+.loading{text-align:center;padding:56px 20px;display:none}
+.loading.visible{display:block}
+.loading-plane{font-size:2rem;animation:fly 2s ease-in-out infinite;display:inline-block}
+@keyframes fly{0%,100%{transform:translateX(-16px) translateY(0)}50%{transform:translateX(16px) translateY(-6px)}}
+.loading p{color:var(--text-muted);margin-top:12px;font-size:15px}
+
+.results{display:none}
+.results.visible{display:block}
+.section{padding:0 var(--page-pad);margin-bottom:16px}
+.section-inner{max-width:var(--content-max);margin:0 auto}
+
+.summary-card{background:var(--white);border-radius:var(--radius-lg);padding:28px 24px;box-shadow:var(--shadow-md);text-align:center}
+.result-eyebrow{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--purple);background:var(--purple-bg);padding:3px 10px;border-radius:var(--radius-pill);margin-bottom:14px}
+.type-emoji{font-size:40px;line-height:1;margin-bottom:10px}
+.type-name{font-size:28px;font-weight:700;color:var(--text-primary);letter-spacing:-.5px;margin-bottom:6px;line-height:1.15}
+.type-tagline{font-size:15px;font-weight:500;color:var(--purple);margin-bottom:14px}
+.summary-text{font-size:15px;line-height:1.6;color:var(--text-secondary);text-align:left}
+.summary-text p{margin-bottom:10px}
+.summary-text p:last-child{margin-bottom:0}
+.summary-text .affirm{font-weight:600;color:var(--text-primary)}
+.normalize-meta{display:flex;justify-content:center;gap:24px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(0,0,0,.05);font-size:13px;color:var(--text-muted);text-align:center;flex-wrap:wrap}
+.normalize-meta strong{color:var(--text-primary);font-weight:600;display:block;font-size:18px}
+
+.data-badge{display:flex;justify-content:center;gap:14px;padding:12px 0;font-size:11px;color:var(--text-muted);flex-wrap:wrap}
+.data-badge div{display:flex;align-items:center;gap:4px}
+.data-badge .dot{width:4px;height:4px;border-radius:50%;background:var(--purple);opacity:.5}
+
+.reality-callout{max-width:var(--content-max);margin:0 auto 16px;padding:14px 18px;background:rgba(99,91,255,0.05);border:1px solid rgba(99,91,255,0.15);border-radius:var(--radius-md);font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.reality-callout strong{color:var(--purple);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+
+.share-row{display:flex;justify-content:center;padding:4px 0 12px}
+.share-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--white);border:1.5px solid rgba(0,0,0,.08);border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--text-secondary);box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent}
+.share-btn:active{border-color:var(--purple);color:var(--purple)}
+.share-btn.copied{border-color:var(--purple);color:var(--purple)}
+
+.help-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);border-left:4px solid var(--orange)}
+.help-card h2{font-size:12px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.help-headline{font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:12px;line-height:1.35;letter-spacing:-.2px}
+.help-body{font-size:15px;line-height:1.6;color:var(--text-secondary);margin-bottom:16px}
+.first-step{margin-top:14px;padding:14px 16px;background:rgba(255,157,46,0.06);border-left:3px solid var(--orange);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:14px;line-height:1.55;color:var(--text-secondary)}
+.first-step strong{color:#c77a1a;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px}
+
+.coping-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);border-left:4px solid var(--purple)}
+.coping-card h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.coping-headline{font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:20px;line-height:1.35;letter-spacing:-.2px}
+.coping-section{margin-bottom:20px}
+.coping-section:last-child{margin-bottom:0}
+.coping-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:6px}
+.coping-text{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.breathing-visual{display:flex;align-items:center;gap:16px;margin-top:14px;padding:16px;background:var(--purple-bg);border-radius:var(--radius-md)}
+.breath-circle{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--purple);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--purple);flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.breath-circle:active{background:var(--purple-bg-mid)}
+.breath-circle.active{animation:breathe 19s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(1)}21%{transform:scale(1.3);background:rgba(99,91,255,.12)}58%{transform:scale(1.3)}100%{transform:scale(1)}}
+.breath-steps{font-size:13px;color:var(--text-muted);line-height:1.45}
+
+.anxious-callout{margin-top:16px;padding:14px 16px;background:rgba(255,157,46,0.06);border:1px solid rgba(255,157,46,0.2);border-radius:var(--radius-md);font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.anxious-callout strong{color:#c77a1a;display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+
+.transparency{max-width:var(--content-max);margin:14px auto 0;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.transparency-toggle{width:100%;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;font-size:13px;font-weight:600;color:var(--text-secondary);text-align:left;-webkit-tap-highlight-color:transparent}
+.transparency-toggle .chev{font-size:14px;color:var(--text-muted);transition:transform .2s}
+.transparency-toggle.open .chev{transform:rotate(90deg)}
+.transparency-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.transparency-body.open{max-height:1000px}
+.transparency-body-inner{padding:0 16px 16px;font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.transparency-body-inner h3{font-size:11px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 4px}
+.transparency-body-inner h3:first-child{margin-top:4px}
+.transparency-body-inner p{margin-bottom:6px}
+.transparency-body-inner strong{color:var(--text-primary)}
+
+.email-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md)}
+.email-label{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);background:var(--cream);padding:3px 10px;border-radius:var(--radius-pill);margin-bottom:10px}
+.email-headline{font-size:18px;font-weight:600;color:var(--text-primary);line-height:1.35;letter-spacing:-.2px;margin-bottom:6px}
+.email-sub{font-size:14px;line-height:1.5;color:var(--text-secondary);margin-bottom:16px}
+.email-form{display:flex;flex-direction:column;gap:10px}
+.field-input{width:100%;height:52px;padding:0 16px;background:var(--cream);border:2px solid transparent;border-radius:var(--radius-md);color:var(--text-primary);font-size:16px;font-weight:500;outline:none;transition:border-color .2s;-webkit-tap-highlight-color:transparent}
+.field-input:focus{border-color:var(--purple)}
+.field-input::placeholder{color:#a0a5b0;font-weight:400}
+.check-btn{width:100%;height:56px;background:var(--purple);border:none;border-radius:var(--radius-md);color:var(--text-on-purple);font-size:16px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.check-btn:active{background:var(--purple-dark);transform:scale(.98)}
+.check-btn:disabled{opacity:.5}
+.email-error{font-size:13px;color:#c77a1a;margin-top:8px;display:none}
+.email-error.visible{display:block}
+.email-success{margin-top:6px;padding:14px 16px;background:var(--purple-bg);border-radius:var(--radius-md);font-size:14px;font-weight:500;color:var(--purple);text-align:center}
+
+.cta-section{background:linear-gradient(180deg,var(--cream) 0%,#ede0f0 40%,#d4b8e8 70%,#c4a8e0 100%);padding:40px var(--page-pad);text-align:center}
+.cta-inner{max-width:var(--content-max);margin:0 auto}
+.cta-heading{font-size:22px;font-weight:700;color:var(--text-primary);line-height:1.3;letter-spacing:-.2px;margin-bottom:8px}
+.cta-sub{font-size:15px;color:var(--text-secondary);line-height:1.5;margin-bottom:24px}
+.cta-button{display:inline-block;height:56px;line-height:56px;padding:0 32px;background:var(--purple);color:var(--text-on-purple);text-decoration:none;border-radius:var(--radius-md);font-weight:600;font-size:16px;box-shadow:var(--shadow-md);-webkit-tap-highlight-color:transparent}
+.cta-button:active{background:var(--purple-dark)}
+.cta-note{margin-top:12px;font-size:12px;color:var(--text-muted)}
+
+.why-different{background:var(--white);max-width:var(--content-max);margin:0 auto 16px;padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);text-align:center}
+.why-different h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.why-different .lead{font-size:17px;color:var(--text-primary);font-weight:600;margin-bottom:8px;line-height:1.4;letter-spacing:-.2px}
+.why-different p{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+
+.faq{background:var(--white);max-width:var(--content-max);margin:0 auto 16px;padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.faq h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.faq-item{padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.faq-item:last-child{border-bottom:none;padding-bottom:0}
+.faq-item:first-of-type{padding-top:0}
+.faq-q{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;line-height:1.35}
+.faq-a{font-size:14px;line-height:1.6;color:var(--text-secondary)}
+
+.disclaimer{font-size:12px;color:var(--text-muted);text-align:center;padding:24px var(--page-pad);line-height:1.45;max-width:var(--content-max);margin:0 auto}
+.new-search-row{text-align:center;padding:0 0 32px}
+.new-search-btn{height:48px;padding:0 28px;background:var(--white);border:2px solid var(--purple);border-radius:var(--radius-md);color:var(--purple);font-size:15px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.new-search-btn:active{background:var(--purple);color:var(--text-on-purple)}
+</style>
+</head>
+<body>
+<div class="header"><div class="header-logo">FlightPal</div></div>
+<div class="trust-strip">Built on CBT principles and aviation education<span class="dot"></span>Reviewed by Dr. Elizabeth, PsyD</div>
+
+<div class="hero" id="heroSection">
+  <div class="hero-inner">
+    <h1>What kind of scared are you?</h1>
+    <p class="hero-sub">Fear of flying is not one thing. There are six common types, and they each respond to something different. Find yours in about 60 seconds.</p>
+    <div class="hero-badge"><span class="badge-dot"></span>6 questions. No signup required. Free.</div>
+
+    <div class="quiz-card" id="quizCard">
+      <div class="progress-row">
+        <span class="progress-count" id="progressCount">Question 1 of 6</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="optionsWrap"></div>
+      <div class="quiz-nav">
+        <button class="back-btn" id="backBtn" hidden>&lsaquo; Back</button>
+        <span class="quiz-hint">Pick the one that fits best.</span>
+      </div>
+    </div>
+
+    <div class="intro-note">There are no wrong answers, and nothing here is shared until you choose to share it. Pick whatever feels most true.</div>
+  </div>
+</div>
+
+<div class="loading" id="loading"><div class="loading-plane">&#9992;</div><p>Reading your answers and finding your type...</p></div>
+
+<div class="results" id="results">
+  <div class="section" style="padding-top:24px"><div class="section-inner"><div class="summary-card" id="summaryCard"></div></div></div>
+  <div class="data-badge" id="dataBadge"></div>
+  <div class="section"><div class="section-inner"><div class="reality-callout" id="realityCallout"></div></div></div>
+
+  <div class="section"><div class="section-inner">
+    <div class="transparency">
+      <button class="transparency-toggle" id="transparencyToggle" type="button" aria-expanded="false" aria-controls="transparencyBody">
+        <span>How this quiz figures out your type</span>
+        <span class="chev" aria-hidden="true">&rsaquo;</span>
+      </button>
+      <div class="transparency-body" id="transparencyBody" role="region" aria-labelledby="transparencyToggle">
+        <div class="transparency-body-inner">
+          <h3>How the scoring works</h3>
+          <p>Each of the 6 answers you picked carries a small set of weights toward one or more of the six types. We add those weights up across your answers, and the type with the highest total is the one we show you. When two types tie, we lean toward the type your last answer pointed at, then fall back to a fixed order. Nothing is random, and we do not store or send your answers anywhere unless you choose to share your result or enter your email.</p>
+          <h3>What this is, and is not</h3>
+          <p>This is an <strong>unvalidated self-assessment</strong>, not a clinical test. It was built from common patterns in fear of flying, not from a peer-reviewed instrument, and it has not been formally validated. Most people are a blend of a few types with one in the lead, so think of your result as a useful starting point rather than a fixed label. Your type can shift over time.</p>
+          <h3>Where the numbers come from</h3>
+          <p>The figures we cite (around 25 million US adults fear flying, up to about 40 percent feel some flight anxiety, and roughly 12.5 percent of US adults experience a specific phobia in their lifetime) come from the <strong>Cleveland Clinic (2022)</strong> and the <strong>National Institute of Mental Health (NIMH)</strong>.</p>
+          <h3>When to seek a professional</h3>
+          <p>This quiz is not a diagnosis and not a substitute for professional mental health care. If your anxiety is severe or disabling, consider speaking with a licensed mental health professional.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="share-row"><button class="share-btn" id="shareBtn">&#128203; Share my type</button></div>
+
+  <div class="section"><div class="section-inner"><div class="help-card" id="helpCard"></div></div></div>
+  <div class="section"><div class="section-inner"><div class="coping-card" id="copingCard"></div></div></div>
+
+  <div class="cta-section"><div class="cta-inner">
+    <div class="cta-heading" id="ctaHeading">This quiz names your type. FlightPal builds your plan.</div>
+    <div class="cta-sub" id="ctaSub">A 30-day program built on the same kinds of techniques therapists use, for less than a single therapy session.</div>
+    <a href="https://tryflightpal.com/quiz" class="cta-button" id="ctaButton">Get my personalized plan</a>
+    <div class="cta-note">No signup required. Free.</div>
+  </div></div>
+
+  <div class="section"><div class="section-inner"><div class="email-card">
+    <div class="email-label">OPTIONAL</div>
+    <div class="email-headline" id="emailHeadline">Want your starter guide emailed to you?</div>
+    <p class="email-sub" id="emailSub">We will send your type's starter guide plus three short reframes you can read at the gate. No spam, unsubscribe anytime.</p>
+    <form id="emailForm" class="email-form" novalidate>
+      <input class="field-input" type="email" id="emailInput" placeholder="you@email.com" autocomplete="email" required>
+      <button class="check-btn" type="submit" id="emailBtn">Send it to me</button>
+    </form>
+    <div class="email-error" id="emailError">Please enter a valid email address.</div>
+    <div class="email-success" id="emailSuccess" hidden>Done. Check your inbox. The quiz above builds your full plan.</div>
+  </div></div></div>
+
+  <div class="section"><div class="section-inner"><div class="why-different">
+    <h2>Why we built this differently</h2>
+    <p class="lead">Most advice treats fear of flying like one problem. It is not.</p>
+    <p>A racing heart and a what-if spiral are not the same fear, and the same generic tip will not help both. This quiz starts where good self-help starts: by naming what is actually happening for you, so the next step fits. That is the same place FlightPal begins.</p>
+  </div></div></div>
+
+  <div class="section"><div class="section-inner"><div class="faq">
+    <h2>Questions people ask</h2>
+    <div class="faq-item">
+      <div class="faq-q">What are the types of fear of flying?</div>
+      <div class="faq-a">Fear of flying tends to fall into a few recognizable patterns. This quiz uses six: the Catastrophic Thinker (what-if spirals), the Turbulence Reactor (bumps feel like danger), the Control Seeker (hates not being in control), the Claustrophobe (the enclosed cabin), the Body-Alarm type (physical symptoms like a racing heart that tip into panic), and the Once-Burned type (a past bad flight). Most people are a blend, with one type leading. Knowing your lead type helps because each one responds best to a different first step.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is fear of flying normal?</div>
+      <div class="faq-a">Yes. Feeling anxious about flying is extremely common, and it does not mean anything is wrong with you. Estimates suggest up to about 40 percent of people feel some anxiety about flying (Cleveland Clinic, 2022). It is a learned response, and learned responses can be unlearned with the right structure and practice.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How common is fear of flying?</div>
+      <div class="faq-a">Very. Roughly 25 million American adults have a fear of flying, and a smaller share have a diagnosable flight phobia (Cleveland Clinic, 2022). Specific phobias overall affect about 12.5 percent of US adults at some point in their lives (National Institute of Mental Health, NIMH). So if this is you, you are in large company.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is aviophobia?</div>
+      <div class="faq-a">Aviophobia, also called aerophobia, is the clinical term for an intense fear of flying. It sits in the family of specific phobias. Many people who would not meet a formal threshold still feel real anxiety before or during a flight, which is why a self-assessment like this one focuses on your pattern rather than a label. For severe or disabling anxiety, it is worth speaking with a mental health professional.</div>
+    </div>
+  </div></div></div>
+
+  <div class="disclaimer" id="disclaimer"></div>
+  <div class="new-search-row"><button class="new-search-btn" id="newSearchBtn">Retake the quiz</button></div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the types of fear of flying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fear of flying tends to fall into a few recognizable patterns. This quiz uses six: the Catastrophic Thinker (what-if spirals), the Turbulence Reactor (bumps feel like danger), the Control Seeker (hates not being in control), the Claustrophobe (the enclosed cabin), the Body-Alarm type (physical symptoms like a racing heart that tip into panic), and the Once-Burned type (a past bad flight). Most people are a blend, with one type leading. Knowing your lead type helps because each one responds best to a different first step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is fear of flying normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Feeling anxious about flying is extremely common, and it does not mean anything is wrong with you. Estimates suggest up to about 40 percent of people feel some anxiety about flying (Cleveland Clinic, 2022). It is a learned response, and learned responses can be unlearned with the right structure and practice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How common is fear of flying?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Very. Roughly 25 million American adults have a fear of flying, and a smaller share have a diagnosable flight phobia (Cleveland Clinic, 2022). Specific phobias overall affect about 12.5 percent of US adults at some point in their lives (National Institute of Mental Health, NIMH). So if this is you, you are in large company."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is aviophobia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aviophobia, also called aerophobia, is the clinical term for an intense fear of flying. It sits in the family of specific phobias. Many people who would not meet a formal threshold still feel real anxiety before or during a flight, which is why a self-assessment like this one focuses on your pattern rather than a label. For severe or disabling anxiety, it is worth speaking with a mental health professional."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+const $=id=>document.getElementById(id);
+const EMAIL_ENDPOINT="/api/subscribe"; // TODO: wire to Resend
+
+// ---- The six types ----
+// regulation = body-level regulation; reframe = cognitive reframe; exposure = graded exposure framing
+const TYPES={
+  catastrophic:{
+    key:'catastrophic',
+    name:'Catastrophic Thinker',
+    emoji:'🌪️',
+    tagline:'Your fear lives in the what-ifs.',
+    approach:'reframe',
+    summary:[
+      'Your mind is good at running the worst-case movie. A noise, a delay, a phrase from the crew, and your brain fills in the scariest possible ending before the facts arrive.',
+      'Here is the part that matters: a scary thought is not a prediction. It feels urgent and certain, but feeling certain is not the same as being right. The work for your type is learning to catch the spiral early and answer it with what is actually true.'
+    ],
+    helpHeadline:'What helps your type most: a cognitive reframe.',
+    helpBody:'For what-if spirals, the most useful tool is learning to separate the thought from the fact. When your brain says "what if the wing is not supposed to flex like that," you learn to answer with what is real: wings are engineered to flex, and that movement is the design working, not failing. Over a few weeks of practice, the spirals get shorter and quieter.',
+    firstStep:'Next time a "what if" shows up, finish the sentence out loud with the realistic answer. "What if there is turbulence?" becomes "Then it will be bumpy and uncomfortable, and the plane will handle it, because no US commercial passenger plane has crashed due to turbulence in over 50 years (NTSB)." You are not arguing with the fear. You are giving it the facts it skipped.',
+    coping:{
+      headline:'A plan for the spiral, ready before it starts.',
+      before:'Before you fly, write down your top three "what ifs" and the calm, factual answer to each. You are not trying to feel no fear. You are giving your brain a script so it is not improvising at 35,000 feet. You checked, you prepared, you know what is coming.',
+      during:'When the spiral starts mid-flight, name it: "That is a what-if, not a fact." Then slow your breathing so your body is not feeding the thought. The breath does not argue with the fear. It just turns down the volume so the facts can get through.',
+      remember:'Captain Ken Myers, FlightPal\'s pilot, puts it simply: the sounds and sensations that feel alarming to a passenger are almost always routine to the crew. Uncomfortable is not unsafe. A scary thought is a feeling, not a forecast.'
+    }
+  },
+  turbulence:{
+    key:'turbulence',
+    name:'Turbulence Reactor',
+    emoji:'⚡',
+    tagline:'Your fear lives in the bumps.',
+    approach:'regulation',
+    summary:[
+      'You might be fine at the gate and fine at cruise, right up until the plane moves. A drop, a shudder, a wing dipping, and your whole system jumps to high alert. The bumps read as danger even when you know, intellectually, that they are not.',
+      'That reaction is your nervous system, not a flaw in your judgment. The good news is that the body can be taught a new response, and turbulence is the single most reassuring thing to understand once you have the facts.'
+    ],
+    helpHeadline:'What helps your type most: body-level regulation.',
+    helpBody:'Because your fear fires the instant the plane moves, the fastest relief comes from calming the body, not winning an argument with it. A paced breath and a grounding technique tell your nervous system the alarm is a false one. Paired with understanding what turbulence actually is, the bumps stop being a threat signal and start being just motion.',
+    firstStep:'Learn the one fact that changes everything for your type: turbulence is a comfort issue, never a safety one. Aircraft are built and tested to handle far more force than weather produces, and crews treat turbulence as routine. Then practice the 4-7-8 breath below twice a day so it is automatic before you ever board.',
+    coping:{
+      headline:'When the plane moves, you move first. Here is how.',
+      before:'Practice the breath below until it is muscle memory. Pick your grounding anchor now: feet flat on the floor, hand on your thigh, eyes on a fixed point. You are deciding your response in advance so the bumps do not get to decide it for you.',
+      during:'At the first bump, exhale slowly and longer than you inhale. A long exhale is the fastest way to tell your nervous system it is safe. Press your feet into the floor and feel the seat holding you. The plane is riding the air the way a boat rides waves.',
+      remember:'No US commercial passenger plane has crashed due to turbulence in over 50 years (NTSB). The wings are designed to flex, the seatbelt sign is about your comfort and footing, and the crew is not worried. Uncomfortable is not unsafe.'
+    }
+  },
+  control:{
+    key:'control',
+    name:'Control Seeker',
+    emoji:'🎯',
+    tagline:'Your fear lives in handing over the wheel.',
+    approach:'reframe',
+    summary:[
+      'You are likely fine when you are driving, even though driving is statistically riskier. On a plane, you cannot see the road, cannot pull over, and cannot do anything about what happens. That loss of control, plus the feeling of being committed once the door closes, is the real trigger for you.',
+      'Your type does not actually need control. You need to trust the system you have handed it to. And that trust is something you can build with facts instead of forcing.'
+    ],
+    helpHeadline:'What helps your type most: a cognitive reframe.',
+    helpBody:'The reframe for your type is moving from "I am not in control" to "control is in expert, redundant hands." A flight is not one person hoping for the best. It is layers of trained crew, backup systems, air traffic control, and procedures for nearly everything. You are not giving up control to chaos. You are handing it to a system built specifically to handle this.',
+    firstStep:'Make a short list of who and what is actually in control on your flight: two trained pilots, multiple redundant systems, air traffic controllers tracking every aircraft, and standard procedures for routine and rare events alike. Read it before you board. Trust is easier when you can see how much sits between you and the thing you fear.',
+    coping:{
+      headline:'You are not losing control. You are joining a system that has it.',
+      before:'Give yourself the parts you can control: pick your seat, pack your calm-down kit, plan what you will do with your hands and your attention. Then deliberately hand off the rest. Pilots typically fly thousands of hours, and crews are trained for far more than a normal flight ever requires.',
+      during:'When the trapped feeling rises, slow your breath and name what is working around you: the crew doing their checks, the engines holding steady, the flight proceeding exactly as planned. You do not have to hold the plane up. That is already handled.',
+      remember:'Letting go is not the same as being in danger. The system you handed control to is one of the most redundant and rehearsed on earth. Uncomfortable is not unsafe.'
+    }
+  },
+  claustrophobe:{
+    key:'claustrophobe',
+    name:'Claustrophobe',
+    emoji:'🚪',
+    tagline:'Your fear lives in the closed door.',
+    approach:'exposure',
+    summary:[
+      'For you, the trigger is the cabin itself: the enclosed space, the packed rows, and most of all the fact that once the door shuts, you cannot just get up and leave. The fear is less about the flight and more about feeling trapped in it.',
+      'This type responds especially well to going gradually and building evidence that you can be in the space and be okay. Each small step you handle teaches your brain the cabin is survivable, then comfortable.'
+    ],
+    helpHeadline:'What helps your type most: gradual, graded exposure.',
+    helpBody:'Trapped feelings shrink when you face them in small, controlled doses rather than all at once. That can mean starting with photos of cabins, then a short visit to a calmer enclosed space, then a short flight, building tolerance step by step. Each rep gives your brain proof that the closed door does not mean danger, just a closed door.',
+    firstStep:'Reframe the cabin from "trapped" to "chosen and temporary." You can request an aisle seat near the front for more space and a faster perceived exit, you can keep cool air flowing on your face, and you can remind yourself the longest you will be seated without moving is usually a short stretch. Small, planned exposures beat avoidance every time.',
+    coping:{
+      headline:'A plan for the closed-door moment, step by step.',
+      before:'Choose your conditions in advance: aisle seat, near the front, layers you can adjust, a focus object for your hands. Picture boarding and settling in calmly. You are rehearsing the space before you are in it, which makes the real thing smaller.',
+      during:'If the trapped feeling spikes after the door closes, open the air vent toward your face, drop your shoulders, and use the breath below. Tell yourself: this is a feeling moving through me, not an emergency. It will crest and pass, and it always does.',
+      remember:'You are not stuck. You chose this, it is temporary, and people who feel exactly what you feel fly every day and walk off the other side. Discomfort is not danger. Uncomfortable is not unsafe.'
+    }
+  },
+  somatic:{
+    key:'somatic',
+    name:'Body-Alarm Flyer',
+    emoji:'💜',
+    tagline:'Your fear lives in your body.',
+    approach:'regulation',
+    summary:[
+      'For you, it often starts physically: a racing heart, tight chest, dizziness, a wave of heat or that "I cannot breathe" feeling. Then your mind reads those signals as proof that something is wrong, and the panic feeds itself. As one way to put it, your body does not get the memo that you are safe.',
+      'Here is the reframe that changes everything: those sensations are uncomfortable but not dangerous. They are your alarm system firing, not your body breaking. And an alarm can be turned down once you know which dial to reach for.'
+    ],
+    helpHeadline:'What helps your type most: body-level regulation.',
+    helpBody:'When the fear lives in the body, you calm the body first and the thoughts follow. Learning that a racing heart or a dizzy spell is your nervous system over-firing, not a sign of danger, takes the fuel out of the panic. Paced breathing and grounding give you a reliable way to bring the alarm back down, on the ground and in the air.',
+    firstStep:'Practice the 4-7-8 breath below now, while you are calm, so your body already knows the path back down before you need it. Then learn this one line by heart: "This is adrenaline, not danger. It peaks and it passes." Naming the sensation as a false alarm is half the work.',
+    coping:{
+      headline:'Your body sounds the alarm. You hold the dial.',
+      before:'Practice the breath until it is automatic. Know your early signals (the first flutter of the heart, the first tight breath) so you can start regulating before the wave builds. Caffeine and dehydration make the alarm louder, so go easy on both before you fly.',
+      during:'At the first physical signal, start the 4-7-8 breath below. The long exhale is what physically slows your heart rate. Then ground yourself: name five things you can see, four you can touch, three you can hear. This pulls your brain out of the alarm and back into the cabin.',
+      remember:'A racing heart on a plane is your alarm system over-firing, not your body failing. These sensations always peak and pass. They cannot harm you, and you have a tool that brings them down. Uncomfortable is not unsafe.'
+    }
+  },
+  onceburned:{
+    key:'onceburned',
+    name:'Once-Burned Flyer',
+    emoji:'🕒',
+    tagline:'Your fear lives in a memory.',
+    approach:'exposure',
+    summary:[
+      'For you, flying was probably fine until something happened: a rough flight, a scary moment, a hard landing, or a stretch of life when everything felt out of control and a flight got tangled up in it. Now your brain has filed flying under "danger," and it sounds the alarm to protect you, even though the original moment has passed.',
+      'This is your nervous system doing its job a little too well. The path back is gentle and gradual, teaching your brain that flying today is not the flight it is bracing for.'
+    ],
+    helpHeadline:'What helps your type most: gentle, graded exposure.',
+    helpBody:'A fear rooted in a past experience responds best to small, repeated, manageable steps rather than forcing a big leap. Each calm exposure, from imagining a flight to a short trip, lays down new evidence that competes with the old memory. Over time the alarm quiets because your brain finally has proof that this flight is not that flight.',
+    firstStep:'Separate then from now, gently. The flight that scared you is one data point. Acknowledge it without reliving it: "That happened, and it was frightening, and it is over." Then take one small step toward flying that you can fully handle today. You are not erasing the memory. You are giving your brain new, calmer ones to set beside it.',
+    coping:{
+      headline:'A plan that honors the past flight without living in it.',
+      before:'Name the specific moment that scared you and what was actually happening (often routine turbulence or a standard procedure that felt alarming without context). Understanding it removes some of its power. Then prepare calmly: you are a more informed flyer now than you were then.',
+      during:'If the old fear surfaces, breathe slowly and remind yourself where you are: "This is a different flight, a different day, and I am okay right now." Use the breath below to keep your body in the present instead of the past. Ground into this seat, this moment.',
+      remember:'One bad experience is not a prediction of the next one. Your fear is your brain trying to protect you from something that is already behind you. You are allowed to build a new story, one calm flight at a time. Uncomfortable is not unsafe.'
+    }
+  }
+};
+
+const ORDER=['catastrophic','turbulence','control','claustrophobe','somatic','onceburned'];
+
+// ---- Questions: each option carries weights toward types ----
+const QUESTIONS=[
+  {
+    q:'When you think about an upcoming flight, what hits first?',
+    opts:[
+      {t:'A movie of everything that could go wrong.',w:{catastrophic:3,onceburned:1}},
+      {t:'My body reacting: tight chest, racing heart, that pit in my stomach.',w:{somatic:3,turbulence:1}},
+      {t:'The feeling of being stuck in there once the door closes.',w:{claustrophobe:3,control:1}},
+      {t:'That I will have zero control for hours.',w:{control:3,catastrophic:1}},
+      {t:'A specific flight that already scared me.',w:{onceburned:3,turbulence:1}}
+    ]
+  },
+  {
+    q:'The plane hits a patch of turbulence. What happens in you?',
+    opts:[
+      {t:'Instant alarm. Every bump feels like the start of something bad.',w:{turbulence:3,somatic:1}},
+      {t:'My mind races to "what is wrong, is this normal, are we okay?"',w:{catastrophic:3,turbulence:1}},
+      {t:'I grip something and wish I could make it stop.',w:{control:3,turbulence:1}},
+      {t:'My body floods with adrenaline and I feel like I might panic.',w:{somatic:3}},
+      {t:'It throws me right back to the flight that scared me.',w:{onceburned:3}}
+    ]
+  },
+  {
+    q:'Which moment of flying is the hardest for you?',
+    opts:[
+      {t:'The door closing and knowing I cannot get off.',w:{claustrophobe:3,control:1}},
+      {t:'Any unexpected noise, dip, or change I cannot explain.',w:{catastrophic:3}},
+      {t:'Takeoff, when my heart pounds and I feel out of control of my body.',w:{somatic:2,control:1}},
+      {t:'Cruise, when every little bump feels like a warning.',w:{turbulence:3}},
+      {t:'Honestly, all of it, because of how a past flight went.',w:{onceburned:3}}
+    ]
+  },
+  {
+    q:'If a calm friend sat next to you, what would help most?',
+    opts:[
+      {t:'Them explaining, calmly, that the sounds and bumps are normal.',w:{turbulence:2,catastrophic:2}},
+      {t:'Them talking me through the worst-case thoughts one by one.',w:{catastrophic:3}},
+      {t:'Them helping me slow my breathing when my body spikes.',w:{somatic:3}},
+      {t:'Them reminding me I am safe and the space is okay.',w:{claustrophobe:3}},
+      {t:'Them reassuring me that this flight is not the last one.',w:{onceburned:3,control:1}}
+    ]
+  },
+  {
+    q:'Which statement feels most like you?',
+    opts:[
+      {t:'"My body reacts before my brain can catch up."',w:{somatic:3}},
+      {t:'"I just cannot stand not being in control up there."',w:{control:3}},
+      {t:'"I keep imagining the worst and cannot turn it off."',w:{catastrophic:3}},
+      {t:'"The closed-in, no-exit feeling is the worst part."',w:{claustrophobe:3}},
+      {t:'"I was okay until one flight changed everything."',w:{onceburned:3}}
+    ]
+  },
+  {
+    q:'When you picture really beating this fear, what does it look like?',
+    opts:[
+      {t:'My thoughts staying calm and rational instead of spiraling.',w:{catastrophic:3}},
+      {t:'My body staying settled even when the plane moves.',w:{somatic:2,turbulence:2}},
+      {t:'Feeling fine in the cabin even with the door shut.',w:{claustrophobe:3}},
+      {t:'Trusting the crew and the plane instead of needing control.',w:{control:3}},
+      {t:'Flying again without that one bad memory running the show.',w:{onceburned:3}}
+    ]
+  }
+];
+
+// ---- State ----
+let qIndex=0;
+const answers=new Array(QUESTIONS.length).fill(-1);
+let resultType=null;
+
+function renderQuestion(){
+  const q=QUESTIONS[qIndex];
+  $('progressCount').textContent=`Question ${qIndex+1} of ${QUESTIONS.length}`;
+  $('progressFill').style.width=`${(qIndex/QUESTIONS.length)*100}%`;
+  $('qText').textContent=q.q;
+  $('optionsWrap').innerHTML=q.opts.map((o,i)=>`<button class="option${answers[qIndex]===i?' selected':''}" data-i="${i}">${o.t}</button>`).join('');
+  $('backBtn').hidden=qIndex===0;
+  $('optionsWrap').querySelectorAll('.option').forEach(el=>el.addEventListener('click',()=>selectOption(parseInt(el.dataset.i,10))));
+}
+
+function selectOption(i){
+  answers[qIndex]=i;
+  $('optionsWrap').querySelectorAll('.option').forEach(el=>el.classList.toggle('selected',parseInt(el.dataset.i,10)===i));
+  // brief pause so the selection registers visually, then advance
+  setTimeout(()=>{
+    if(qIndex<QUESTIONS.length-1){qIndex++;renderQuestion();}
+    else{compute();}
+  },220);
+}
+
+$('backBtn').addEventListener('click',()=>{if(qIndex>0){qIndex--;renderQuestion();}});
+
+function tally(){
+  const scores={};ORDER.forEach(k=>scores[k]=0);
+  answers.forEach((ans,qi)=>{
+    if(ans<0)return;
+    const w=QUESTIONS[qi].opts[ans].w;
+    for(const k in w)scores[k]+=w[k];
+  });
+  return scores;
+}
+
+function winner(scores){
+  let best=-1,winners=[];
+  ORDER.forEach(k=>{
+    if(scores[k]>best){best=scores[k];winners=[k];}
+    else if(scores[k]===best){winners.push(k);}
+  });
+  if(winners.length===1)return winners[0];
+  // Tie-break: prefer the type that the LAST answered question pointed at,
+  // since the closing question ("what does beating this look like") is the
+  // most identity-revealing. Fall back to ORDER priority.
+  for(let qi=QUESTIONS.length-1;qi>=0;qi--){
+    const ans=answers[qi];if(ans<0)continue;
+    const w=QUESTIONS[qi].opts[ans].w;
+    let top=null,topW=-1;
+    for(const k in w){if(winners.includes(k)&&w[k]>topW){topW=w[k];top=k;}}
+    if(top)return top;
+  }
+  return winners.sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b))[0];
+}
+
+function compute(){
+  $('progressFill').style.width='100%';
+  $('heroSection').style.display='none';
+  $('loading').classList.add('visible');
+  $('results').classList.remove('visible');
+  const scores=tally();
+  resultType=winner(scores);
+  setTimeout(()=>{
+    render(resultType);
+    $('loading').classList.remove('visible');
+    $('results').classList.add('visible');
+    history.replaceState(null,'',`?type=${resultType}`);
+    window.scrollTo({top:0,behavior:'smooth'});
+  },650);
+}
+
+function render(key){
+  const t=TYPES[key];
+
+  $('summaryCard').innerHTML=
+    `<div class="result-eyebrow">Your fear of flying type</div>`+
+    `<div class="type-emoji">${t.emoji}</div>`+
+    `<div class="type-name">You are a ${t.name}.</div>`+
+    `<div class="type-tagline">${t.tagline}</div>`+
+    `<div class="summary-text">${t.summary.map(p=>`<p>${p}</p>`).join('')}`+
+    `<p class="affirm">You are not broken, and you are not alone.</p></div>`+
+    `<div class="normalize-meta"><div><strong>~25M</strong>US adults fear flying</div><div><strong>up to ~40%</strong>feel some flight anxiety</div></div>`;
+
+  $('dataBadge').innerHTML=
+    `<div><span class="dot"></span>6-question self-assessment</div>`+
+    `<div><span class="dot"></span>Cleveland Clinic + NIMH figures</div>`+
+    `<div><span class="dot"></span>CBT-based framing</div>`;
+
+  $('realityCallout').innerHTML=
+    `<strong>Reality check</strong>This is a quick self-assessment, not a diagnosis. Most people are a blend of a few types with one in the lead, and your type can shift over time. What matters is the next step, not the label. For severe or disabling anxiety, consider speaking with a mental health professional.`;
+
+  $('helpCard').innerHTML=
+    `<h2>The one thing that helps your type most</h2>`+
+    `<div class="help-headline">${t.helpHeadline}</div>`+
+    `<div class="help-body">${t.helpBody}</div>`+
+    `<div class="first-step"><strong>Your first step</strong>${t.firstStep}</div>`;
+
+  // CBT coping block, tailored to type
+  const c=t.coping;
+  const during=
+    `<div class="coping-section"><div class="coping-label">During Your Flight</div>`+
+    `<div class="coping-text">${c.during}</div>`+
+    `<div class="breathing-visual"><div class="breath-circle" id="breathCircle">4-7-8</div>`+
+    `<div class="breath-steps">Tap the circle to practice now.<br>In for 4 · Hold for 7 · Out for 8</div></div></div>`;
+  $('copingCard').innerHTML=
+    `<h2>Your Coping Plan</h2>`+
+    `<div class="coping-headline">${c.headline}</div>`+
+    `<div class="coping-section"><div class="coping-label">Before You Fly</div><div class="coping-text">${c.before}</div></div>`+
+    during+
+    `<div class="coping-section"><div class="coping-label">Remember</div><div class="coping-text">${c.remember}</div></div>`;
+
+  // Anxiety safety-valve: a typology quiz that names a fear can spike dread, so always show it.
+  const cw=document.createElement('div');
+  cw.className='anxious-callout';
+  cw.innerHTML='<strong>Feeling more anxious now?</strong>Reading about your fear can stir it up. That is normal, and it passes. You can close this tab any time and come back when you feel calmer. The breathing and the coping plan work regardless of which type you are.';
+  $('copingCard').appendChild(cw);
+
+  const bc=$('breathCircle');
+  if(bc)bc.addEventListener('click',()=>{bc.classList.toggle('active');bc.textContent=bc.classList.contains('active')?'...':'4-7-8';});
+
+  // Tailor the quiz CTA + email copy to the type
+  $('ctaHeading').textContent=`This quiz names your type. FlightPal builds your plan.`;
+  $('ctaSub').textContent=`Now get your personalized 30-day plan built for a ${t.name}, using the same kinds of techniques therapists use, for less than a single therapy session.`;
+  $('ctaButton').setAttribute('href',`https://tryflightpal.com/quiz?fear_type=${t.key}&utm_source=tool&utm_medium=fear-type-quiz&utm_campaign=free-tools`);
+  $('ctaButton').textContent=`Build my ${t.name} plan`;
+
+  $('emailHeadline').textContent=`Email me my ${t.name} starter guide.`;
+  $('emailSub').textContent=`We will send your ${t.name} starter guide plus three short reframes you can read at the gate. No spam, unsubscribe anytime.`;
+
+  $('disclaimer').textContent='This quiz is a quick self-assessment based on common patterns in fear of flying, not a clinical diagnosis. Figures on how common fear of flying is come from the Cleveland Clinic (2022) and the National Institute of Mental Health (NIMH). It is not a substitute for professional mental health care. If your anxiety is severe or disabling, consider speaking with a licensed mental health professional. Flying remains the safest form of long-distance travel.';
+}
+
+// ---- Share ----
+$('shareBtn').addEventListener('click',()=>{
+  if(!resultType)return;
+  const t=TYPES[resultType];
+  const url=`${location.origin}${location.pathname}?type=${resultType}`;
+  const text=`I'm a ${t.name} flyer. What kind of scared are you?`;
+  if(navigator.share){navigator.share({title:'What kind of scared are you?',text:text,url:url}).catch(()=>{});}
+  else{navigator.clipboard.writeText(`${text}\n\n${url}`).then(()=>{
+    $('shareBtn').innerHTML='✓ Copied!';$('shareBtn').classList.add('copied');
+    setTimeout(()=>{$('shareBtn').innerHTML='📋 Share my type';$('shareBtn').classList.remove('copied');},2000);
+  });}
+});
+
+// ---- Transparency / honesty disclosure (collapsible) ----
+$('transparencyToggle').addEventListener('click',()=>{
+  const btn=$('transparencyToggle');
+  const body=$('transparencyBody');
+  const open=btn.classList.toggle('open');
+  body.classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',open?'true':'false');
+});
+
+// ---- Email capture (optional, never blocks the result) ----
+$('emailForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const input=$('emailInput');
+  const val=input.value.trim();
+  const valid=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  if(!valid){$('emailError').classList.add('visible');input.focus();return;}
+  $('emailError').classList.remove('visible');
+  $('emailBtn').disabled=true;$('emailBtn').textContent='Sending...';
+  const payload={email:val,tool:'fear-type-quiz',fear_type:resultType||'unknown'};
+  try{
+    await fetch(EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  }catch(err){/* never block the user; success state is shown regardless of network */}
+  $('emailForm').hidden=true;
+  $('emailSuccess').hidden=false;
+});
+
+// ---- Retake ----
+$('newSearchBtn').addEventListener('click',()=>{
+  qIndex=0;answers.fill(-1);resultType=null;
+  $('results').classList.remove('visible');
+  $('emailForm').hidden=false;$('emailSuccess').hidden=true;$('emailInput').value='';
+  $('emailBtn').disabled=false;$('emailBtn').textContent='Send it to me';
+  $('heroSection').style.display='';
+  history.replaceState(null,'',location.pathname);
+  renderQuestion();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// ---- Init: auto-load shared/SEO result, else start the quiz ----
+(function(){
+  renderQuestion();
+  const p=new URLSearchParams(location.search);
+  const type=p.get('type');
+  if(type&&TYPES[type]){
+    resultType=type;
+    $('heroSection').style.display='none';
+    render(type);
+    $('results').classList.add('visible');
+  }
+})();
+
+</script>
+</body>
+</html>

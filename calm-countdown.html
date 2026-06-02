@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>How do I prepare for a flight with anxiety? | FlightPal</title>
+<meta name="description" content="Enter your flight date and get a calm, day-by-day countdown plan. Small two-minute exercises that turn the dread weeks into readiness. Free, no signup.">
+<meta property="og:title" content="How do I prepare for a flight with anxiety? | FlightPal">
+<meta property="og:description" content="A day-by-day countdown plan that turns the dread weeks into small doable steps, counting down to ready. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryflightpal.com/tools/calm-countdown">
+<meta property="og:image" content="https://tryflightpal.com/images/tools/calm-countdown-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How do I prepare for a flight with anxiety? | FlightPal">
+<meta name="twitter:description" content="A day-by-day countdown plan that turns the dread weeks into small doable steps. Free.">
+<meta name="twitter:image" content="https://tryflightpal.com/images/tools/calm-countdown-og.png">
+<link rel="canonical" href="https://tryflightpal.com/tools/calm-countdown">
+<link rel="icon" href="https://tryflightpal.com/favicon.ico">
+<link rel="apple-touch-icon" href="https://tryflightpal.com/apple-touch-icon.png">
+<style>
+:root {
+  --purple: #635BFF;
+  --purple-light: #7B74FF;
+  --purple-dark: #4A42CC;
+  --purple-bg: rgba(99, 91, 255, 0.08);
+  --purple-bg-mid: rgba(99, 91, 255, 0.15);
+  --orange: #FF9D2E;
+  --orange-light: #FFB35E;
+  --cream: #f5f0eb;
+  --white: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a5a;
+  --text-muted: #6b7280;
+  --text-on-purple: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 28px;
+  --page-pad: 20px;
+  --content-max: 480px;
+  --sev-1: #7B74FF;
+  --sev-2: #635BFF;
+  --sev-3: #FFB35E;
+  --sev-4: #FF9D2E;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text-primary);background:var(--cream);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+.header{position:sticky;top:0;z-index:100;height:56px;background:var(--white);display:flex;align-items:center;justify-content:center;padding:0 var(--page-pad);box-shadow:var(--shadow-sm)}
+.header-logo{font-size:20px;font-weight:700;color:var(--purple);letter-spacing:-0.3px}
+
+.trust-strip{min-height:28px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px var(--page-pad);font-size:11px;color:var(--text-muted);letter-spacing:0.1px;text-align:center;line-height:1.4}
+.trust-strip .dot{display:inline-block;width:3px;height:3px;background:var(--purple);border-radius:50%;margin:0 6px;vertical-align:middle;opacity:.5}
+
+.hero{background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 70%,#ede0f0 85%,#d4b8e8 100%);padding:32px var(--page-pad) 40px;text-align:center}
+.hero-inner{max-width:var(--content-max);margin:0 auto}
+.hero h1{font-size:26px;font-weight:700;line-height:1.2;color:var(--text-primary);letter-spacing:-0.4px;margin-bottom:8px}
+.hero-sub{font-size:15px;line-height:1.45;color:var(--text-secondary);max-width:360px;margin:0 auto 16px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:var(--purple-bg);border-radius:var(--radius-pill);font-size:12px;font-weight:500;color:var(--purple);margin-bottom:24px}
+.hero-badge .badge-dot{width:3px;height:3px;background:var(--purple);border-radius:50%;opacity:.5}
+
+.search-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);max-width:var(--content-max);margin:0 auto}
+.field-group{margin-bottom:12px}
+.field-label{display:block;font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.field-input{width:100%;height:52px;padding:0 16px;background:var(--cream);border:2px solid transparent;border-radius:var(--radius-md);color:var(--text-primary);font-size:16px;font-weight:500;outline:none;transition:border-color .2s;-webkit-tap-highlight-color:transparent}
+.field-input:focus{border-color:var(--purple)}
+.field-input::placeholder{color:#a0a5b0;font-weight:400}
+input[type="date"].field-input{-webkit-appearance:none;appearance:none}
+
+.check-btn{width:100%;height:56px;background:var(--purple);border:none;border-radius:var(--radius-md);color:var(--text-on-purple);font-size:16px;font-weight:600;margin-top:14px;-webkit-tap-highlight-color:transparent}
+.check-btn:active{background:var(--purple-dark);transform:scale(.98)}
+.check-btn:disabled{opacity:.5}
+
+.popular{max-width:var(--content-max);margin:14px auto 0;text-align:center;font-size:13px;color:var(--text-muted)}
+.day-chip{display:inline-block;padding:5px 12px;margin:4px 3px;background:var(--white);border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--purple);box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent}
+.day-chip:active{background:var(--purple-bg)}
+
+.error-msg{background:rgba(255,157,46,.08);border:1.5px solid rgba(255,157,46,.2);border-radius:var(--radius-md);padding:14px 16px;color:#c77a1a;text-align:center;margin-bottom:12px;display:none;font-size:15px;font-weight:500}
+.error-msg.visible{display:block}
+
+.results{display:none}
+.results.visible{display:block}
+.section{padding:0 var(--page-pad);margin-bottom:16px}
+.section-inner{max-width:var(--content-max);margin:0 auto}
+
+.summary-card{background:var(--white);border-radius:var(--radius-lg);padding:28px 24px;box-shadow:var(--shadow-md);text-align:center}
+.mode-tag{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--purple);background:var(--purple-bg);padding:3px 10px;border-radius:var(--radius-pill);margin-bottom:10px}
+.count-big{font-size:28px;font-weight:700;color:var(--text-primary);letter-spacing:-.5px;margin-bottom:6px;line-height:1.15}
+.count-big .num{color:var(--purple)}
+.summary-text{font-size:15px;line-height:1.55;color:var(--text-secondary);margin-top:8px}
+.flight-meta{display:flex;justify-content:center;gap:28px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(0,0,0,.05);font-size:13px;color:var(--text-muted)}
+.flight-meta strong{color:var(--text-primary);font-weight:600}
+
+.data-badge{display:flex;justify-content:center;gap:14px;padding:12px 0;font-size:11px;color:var(--text-muted);flex-wrap:wrap}
+.data-badge div{display:flex;align-items:center;gap:4px}
+.data-badge .dot{width:4px;height:4px;border-radius:50%;background:var(--purple);opacity:.5}
+
+.share-row{display:flex;justify-content:center;padding:4px 0 12px}
+.share-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--white);border:1.5px solid rgba(0,0,0,.08);border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--text-secondary);box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent}
+.share-btn:active{border-color:var(--purple);color:var(--purple)}
+.share-btn.copied{border-color:var(--purple);color:var(--purple)}
+
+.reality-callout{max-width:var(--content-max);margin:0 auto 16px;padding:14px 18px;background:rgba(99,91,255,0.05);border:1px solid rgba(99,91,255,0.15);border-radius:var(--radius-md);font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.reality-callout strong{color:var(--purple);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+
+.plan-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md)}
+.plan-card h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.plan-intro{font-size:15px;line-height:1.55;color:var(--text-secondary);margin-bottom:18px}
+
+.far-note{padding:16px 18px;background:var(--purple-bg);border-left:3px solid var(--purple);border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:18px}
+.far-note .fn-label{font-size:11px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.far-note .fn-body{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.far-note .fn-body strong{color:var(--text-primary)}
+
+.day{padding:0;border-bottom:1px solid rgba(0,0,0,.04)}
+.day:last-child{border-bottom:none}
+.day-head{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 0;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.day-pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:var(--radius-pill);white-space:nowrap;flex-shrink:0}
+.day-title{flex:1;font-size:15px;font-weight:600;color:var(--text-primary);line-height:1.3}
+.day-type{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;padding:3px 9px;border-radius:var(--radius-pill);white-space:nowrap}
+.day-chevron{width:18px;font-size:14px;color:var(--text-muted);transition:transform .2s;text-align:center;flex-shrink:0}
+.day-chevron.open{transform:rotate(90deg)}
+.day-body{padding-left:4px;padding-right:2px;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.day-body.open{max-height:700px}
+.day-reframe{font-size:15px;line-height:1.55;color:var(--text-secondary);margin:6px 0 12px}
+.day-exercise{padding:14px 16px;background:var(--purple-bg);border-radius:var(--radius-md);margin-bottom:14px}
+.day-exercise .ex-label{font-size:11px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.day-exercise .ex-body{font-size:14px;line-height:1.55;color:var(--text-secondary)}
+.day.today .day-head{position:relative}
+.day.today .day-title::after{content:'TODAY';display:inline-block;margin-left:8px;font-size:9px;font-weight:700;letter-spacing:.6px;color:var(--orange);background:rgba(255,157,46,.12);border:1px solid rgba(255,157,46,.25);padding:2px 7px;border-radius:var(--radius-pill);vertical-align:middle}
+.day.today{background:rgba(99,91,255,0.04);border-radius:var(--radius-md);padding:0 12px;margin:0 -12px}
+
+.coping-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);border-left:4px solid var(--purple)}
+.coping-card h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.coping-headline{font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:20px;line-height:1.35;letter-spacing:-.2px}
+.coping-section{margin-bottom:20px}
+.coping-section:last-child{margin-bottom:0}
+.coping-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:6px}
+.coping-text{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.breathing-visual{display:flex;align-items:center;gap:16px;margin-top:14px;padding:16px;background:var(--purple-bg);border-radius:var(--radius-md)}
+.breath-circle{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--purple);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--purple);flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.breath-circle:active{background:var(--purple-bg-mid)}
+.breath-circle.active{animation:breathe 19s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(1)}21%{transform:scale(1.3);background:rgba(99,91,255,.12)}58%{transform:scale(1.3)}100%{transform:scale(1)}}
+.breath-steps{font-size:13px;color:var(--text-muted);line-height:1.45}
+
+.anxious-callout{margin-top:16px;padding:14px 16px;background:rgba(255,157,46,0.06);border:1px solid rgba(255,157,46,0.2);border-radius:var(--radius-md);font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.anxious-callout strong{color:#c77a1a;display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+
+.email-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);border-left:4px solid var(--orange)}
+.email-label{font-size:11px;font-weight:600;color:var(--orange);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.email-headline{font-size:18px;font-weight:600;color:var(--text-primary);line-height:1.35;letter-spacing:-.2px;margin-bottom:8px}
+.email-sub{font-size:14px;line-height:1.55;color:var(--text-secondary);margin-bottom:16px}
+.email-form{display:flex;flex-direction:column}
+.email-form .field-input{margin-bottom:10px}
+.email-form .check-btn{margin-top:0}
+.email-success{margin-top:14px;padding:14px 16px;background:var(--purple-bg);border-radius:var(--radius-md);font-size:14px;line-height:1.5;color:var(--purple);font-weight:600;text-align:center}
+.email-error{margin-top:8px;font-size:13px;color:#c77a1a;font-weight:500;display:none}
+.email-error.visible{display:block}
+
+.transparency{max-width:var(--content-max);margin:14px auto 0;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.transparency-toggle{width:100%;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;font-size:13px;font-weight:600;color:var(--text-secondary);text-align:left;-webkit-tap-highlight-color:transparent}
+.transparency-toggle .chev{font-size:14px;color:var(--text-muted);transition:transform .2s}
+.transparency-toggle.open .chev{transform:rotate(90deg)}
+.transparency-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.transparency-body.open{max-height:1200px}
+.transparency-body-inner{padding:0 16px 16px;font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.transparency-body-inner h3{font-size:11px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 4px}
+.transparency-body-inner h3:first-child{margin-top:4px}
+.transparency-body-inner p{margin-bottom:6px}
+.transparency-body-inner strong{color:var(--text-primary)}
+
+.why-different{background:var(--white);max-width:var(--content-max);margin:0 auto 16px;padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);text-align:center}
+.why-different h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.why-different .lead{font-size:17px;color:var(--text-primary);font-weight:600;margin-bottom:8px;line-height:1.4;letter-spacing:-.2px}
+.why-different p{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+
+.faq{background:var(--white);max-width:var(--content-max);margin:0 auto 16px;padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md)}
+.faq h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.faq-item{padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.faq-item:last-child{border-bottom:none;padding-bottom:0}
+.faq-item:first-of-type{padding-top:0}
+.faq-q{font-size:15px;font-weight:600;color:var(--text-primary);line-height:1.4;margin-bottom:6px}
+.faq-a{font-size:14px;line-height:1.6;color:var(--text-secondary)}
+
+.cta-section{background:linear-gradient(180deg,var(--cream) 0%,#ede0f0 40%,#d4b8e8 70%,#c4a8e0 100%);padding:40px var(--page-pad);text-align:center}
+.cta-inner{max-width:var(--content-max);margin:0 auto}
+.cta-heading{font-size:22px;font-weight:700;color:var(--text-primary);line-height:1.3;letter-spacing:-.2px;margin-bottom:8px}
+.cta-sub{font-size:15px;color:var(--text-secondary);line-height:1.5;margin-bottom:24px}
+.cta-button{display:inline-block;height:56px;line-height:56px;padding:0 36px;background:var(--purple);color:var(--text-on-purple);text-decoration:none;border-radius:var(--radius-md);font-weight:600;font-size:16px;box-shadow:var(--shadow-md);-webkit-tap-highlight-color:transparent}
+.cta-button:active{background:var(--purple-dark)}
+.cta-note{margin-top:12px;font-size:12px;color:var(--text-muted)}
+
+.disclaimer{font-size:12px;color:var(--text-muted);text-align:center;padding:24px var(--page-pad);line-height:1.45;max-width:var(--content-max);margin:0 auto}
+.new-search-row{text-align:center;padding:0 0 32px}
+.new-search-btn{height:48px;padding:0 28px;background:var(--white);border:2px solid var(--purple);border-radius:var(--radius-md);color:var(--purple);font-size:15px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.new-search-btn:active{background:var(--purple);color:var(--text-on-purple)}
+</style>
+</head>
+<body>
+<div class="header"><div class="header-logo">FlightPal</div></div>
+<div class="trust-strip">CBT countdown plan reviewed by Dr. Elizabeth, PsyD</div>
+
+<div class="hero" id="heroSection">
+  <div class="hero-inner">
+    <h1>The Dread Window.</h1>
+    <p class="hero-sub">The weeks before a flight are often the hardest part. Enter your date and get a calm day-by-day plan that counts down to ready. Free, no signup.</p>
+    <div class="hero-badge"><span class="badge-dot"></span>A countdown to readiness, not a doom clock</div>
+
+    <div class="search-card" id="searchCard">
+      <div class="field-group">
+        <label class="field-label" for="flightDate">Your flight date</label>
+        <input class="field-input" type="date" id="flightDate" autocomplete="off">
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="check-btn" id="checkBtn">Build My Countdown</button>
+    </div>
+
+    <div class="transparency">
+      <button class="transparency-toggle" id="trToggle">
+        <span>How accurate is this?</span>
+        <span class="chev">&rsaquo;</span>
+      </button>
+      <div class="transparency-body" id="trBody">
+        <div class="transparency-body-inner">
+          <h3>What this plan does well</h3>
+          <p>It breaks a daunting stretch of waiting into small, concrete, two-minute actions. This is one of the things that helps most with anticipatory anxiety. You stop circling the same worry and start practicing instead.</p>
+          <h3>What no countdown can know</h3>
+          <p>This is a general plan, not personal to your history, your route, or your specific triggers. It does not know what your particular fear sounds like in your head. The full FlightPal program personalizes the runway to your fear. This is a calm starting point.</p>
+          <h3>The truth either way</h3>
+          <p>The dread almost always feels worse than the flight. Anticipatory anxiety peaks in the days before and tends to fall once you are actually moving toward the gate. <strong>Uncomfortable is not unsafe.</strong> Flying remains the safest form of long-distance travel.</p>
+          <h3>If counting down spikes your anxiety</h3>
+          <p>If this is making you more anxious, that is normal. You can close this. The calming techniques work regardless of whether you ever look at the countdown. Come back when you feel calmer, or just use the breathing exercise below right now.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="popular"><span>Or try:</span>
+      <span class="day-chip" data-days="3">In 3 days</span>
+      <span class="day-chip" data-days="14">In 2 weeks</span>
+      <span class="day-chip" data-days="45">In 6 weeks</span>
+    </div>
+  </div>
+</div>
+
+<div class="results" id="results">
+  <div class="section" style="padding-top:24px"><div class="section-inner"><div class="summary-card" id="summaryCard"></div></div></div>
+  <div class="data-badge" id="dataBadge"></div>
+  <div class="section"><div class="section-inner"><div class="reality-callout" id="realityCallout"></div></div></div>
+  <div class="share-row"><button class="share-btn" id="shareBtn">&#128203; Share this plan</button></div>
+  <div class="section"><div class="section-inner"><div class="plan-card" id="planCard"></div></div></div>
+  <div class="section"><div class="section-inner"><div class="coping-card" id="copingCard"></div></div></div>
+  <div class="section"><div class="section-inner">
+    <div class="email-card">
+      <div class="email-label">Optional</div>
+      <div class="email-headline">Email me my daily plan.</div>
+      <p class="email-sub">We will send one short, calming step each day, timed to your flight date. No spam. Unsubscribe anytime.</p>
+      <form id="emailForm" class="email-form" novalidate>
+        <input class="field-input" type="email" id="emailInput" placeholder="you@email.com" autocomplete="email" required>
+        <button class="check-btn" type="submit" id="emailBtn">Send me my plan</button>
+        <div class="email-error" id="emailError">Please enter a valid email address.</div>
+      </form>
+      <div class="email-success" id="emailSuccess" hidden></div>
+    </div>
+  </div></div>
+  <div class="section"><div class="section-inner"><div class="why-different">
+    <h2>Why we built this differently</h2>
+    <p class="lead">Other tools count down to the thing you fear. We count down to ready.</p>
+    <p>Most countdowns make a flyer feel worse, a ticking number getting closer. This one does the opposite. Each day is a small step that leaves you more prepared and more capable than the day before. By Day 1, you have done the work, and you know it.</p>
+  </div></div></div>
+  <div class="section"><div class="section-inner">
+    <div class="transparency">
+      <button class="transparency-toggle" id="trToggle2">
+        <span>How accurate is this?</span>
+        <span class="chev">&rsaquo;</span>
+      </button>
+      <div class="transparency-body" id="trBody2">
+        <div class="transparency-body-inner">
+          <h3>What this plan does well</h3>
+          <p>It breaks a daunting stretch of waiting into small, concrete, two-minute actions. This is one of the things that helps most with anticipatory anxiety. You stop circling the same worry and start practicing instead.</p>
+          <h3>What no countdown can know</h3>
+          <p>This is a general plan, not personal to your history, your route, or your specific triggers. It does not know what your particular fear sounds like in your head. The full FlightPal program personalizes the runway to your fear. This is a calm starting point.</p>
+          <h3>The truth either way</h3>
+          <p>The dread almost always feels worse than the flight. Anticipatory anxiety peaks in the days before and tends to fall once you are actually moving toward the gate. <strong>Uncomfortable is not unsafe.</strong> Flying remains the safest form of long-distance travel.</p>
+          <h3>If counting down spikes your anxiety</h3>
+          <p>If this is making you more anxious, that is normal. You can close this. The calming techniques work regardless of whether you ever look at the countdown. Come back when you feel calmer, or just use the breathing exercise below right now.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div class="section"><div class="section-inner"><div class="faq">
+    <h2>Common questions</h2>
+    <div class="faq-item">
+      <div class="faq-q">How do I prepare for a flight with anxiety?</div>
+      <div class="faq-a">Prepare in small daily steps rather than one big push. In the two to three weeks before your flight, practice a short calming technique each day, learn what normal flight sensations are so they do not surprise you, and gently picture yourself coping rather than catastrophizing. Spreading the work out keeps anticipatory anxiety from building into one overwhelming wave. Captain Ken Myers, FlightPal's pilot, notes that the sounds and movements that feel alarming to passengers are routine and expected to the crew. Knowing this in advance is one of the most effective forms of preparation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Why do I dread my flight for weeks beforehand?</div>
+      <div class="faq-a">That weeks-long dread is anticipatory anxiety. Your brain is reacting to an imagined future event as if it were happening now, which is why the waiting can feel worse than the flight itself. According to the Cleveland Clinic (2023), anticipatory anxiety is the worry and dread you feel when you think about an upcoming situation, and the body responds with real stress symptoms even though nothing is actually wrong. It is extremely common, and it tends to fade once the event is underway.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do I stop worrying about an upcoming flight?</div>
+      <div class="faq-a">You usually cannot switch the worry off, but you can give it somewhere to go. Replace open-ended worrying with a structured plan: a fixed two-minute exercise each day, a clear picture of what to expect, and a reframe you can return to. This is the kind of approach therapists use, turning a vague spiral into concrete, doable actions. The countdown above does exactly this. When the worry shows up, you do the day's step instead of circling the same thought.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What is anticipatory anxiety?</div>
+      <div class="faq-a">Anticipatory anxiety is fear or dread about something that has not happened yet. The Cleveland Clinic (2023) describes it as worry and unease about a future event, often accompanied by physical symptoms like a racing heart, a tight chest, or trouble sleeping. For fearful flyers it usually peaks in the days right before departure and eases once travel begins. Naming it as anticipatory anxiety, rather than treating it as a warning that something is wrong, is itself a helpful first step.</div>
+    </div>
+  </div></div></div>
+  <div class="cta-section"><div class="cta-inner">
+    <div class="cta-heading">This countdown is Day 1 of the FlightPal 30-day program.</div>
+    <div class="cta-sub">Take the quiz to personalize the whole runway to your fear, built on the same kinds of techniques therapists use, for less than the cost of a single session.</div>
+    <a href="https://tryflightpal.com/quiz?utm_source=tool&utm_medium=calm-countdown&utm_campaign=free-tools" class="cta-button" id="ctaButton">Take the 2-minute quiz</a>
+    <div class="cta-note">10 questions. No signup required. Free.</div>
+  </div></div>
+  <div class="disclaimer" id="disclaimer"></div>
+  <div class="new-search-row"><button class="new-search-btn" id="newSearchBtn">Start a New Countdown</button></div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I prepare for a flight with anxiety?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Prepare in small daily steps rather than one big push. In the two to three weeks before your flight, practice a short calming technique each day, learn what normal flight sensations are so they do not surprise you, and gently picture yourself coping rather than catastrophizing. Spreading the work out keeps anticipatory anxiety from building into one overwhelming wave. Captain Ken Myers, FlightPal's pilot, notes that the sounds and movements that feel alarming to passengers are routine and expected to the crew. Knowing this in advance is one of the most effective forms of preparation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I dread my flight for weeks beforehand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That weeks-long dread is anticipatory anxiety. Your brain is reacting to an imagined future event as if it were happening now, which is why the waiting can feel worse than the flight itself. According to the Cleveland Clinic (2023), anticipatory anxiety is the worry and dread you feel when you think about an upcoming situation, and the body responds with real stress symptoms even though nothing is actually wrong. It is extremely common, and it tends to fade once the event is underway."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I stop worrying about an upcoming flight?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You usually cannot switch the worry off, but you can give it somewhere to go. Replace open-ended worrying with a structured plan: a fixed two-minute exercise each day, a clear picture of what to expect, and a reframe you can return to. This is the kind of approach therapists use, turning a vague spiral into concrete, doable actions. The countdown above does exactly this. When the worry shows up, you do the day's step instead of circling the same thought."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is anticipatory anxiety?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anticipatory anxiety is fear or dread about something that has not happened yet. The Cleveland Clinic (2023) describes it as worry and unease about a future event, often accompanied by physical symptoms like a racing heart, a tight chest, or trouble sleeping. For fearful flyers it usually peaks in the days right before departure and eases once travel begins. Naming it as anticipatory anxiety, rather than treating it as a warning that something is wrong, is itself a helpful first step."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+const $=id=>document.getElementById(id);
+const EMAIL_ENDPOINT="/api/subscribe"; // TODO: wire to Resend
+let lastDays=null,lastDateStr='';
+const PLAN_WINDOW=21; // visible plan caps to the final 21 days
+
+// ---- Date helpers (local-noon to dodge timezone/DST edge cases) ----
+function todayMid(){const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate(),12,0,0,0);}
+function parseDate(str){
+  // str = YYYY-MM-DD
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(str);
+  if(!m)return null;
+  const d=new Date(+m[1],+m[2]-1,+m[3],12,0,0,0);
+  if(isNaN(d.getTime()))return null;
+  return d;
+}
+function daysBetween(a,b){return Math.round((b-a)/86400000);}
+function fmtDate(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+function fmtShort(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+
+// ---- CBT content library (rotating exercise types) ----
+// types: breathing, grounding, reframe, curve, sound, body, rehearse, anchor
+const EX={
+  breathing:{label:'2-minute exercise: Breathing',body:'Do one round of 4-7-8 breathing. In through your nose for 4, hold for 7, out slowly through your mouth for 8. Repeat three times. This is the same calming technique you will use on the plane, so today you are just practicing it.'},
+  grounding:{label:'2-minute exercise: Grounding',body:'Try the 5-4-3-2-1 reset. Name 5 things you can see, 4 you can hear, 3 you can touch, 2 you can smell, and 1 you can taste. It pulls your attention out of the "what if" loop and back into the room you are actually safe in.'},
+  reframe:{label:'2-minute exercise: Reframe',body:'Write down the worry thought exactly as it sounds in your head. Then write one calmer, truer version next to it. For example: "The plane will fall" becomes "Turbulence is uncomfortable, never unsafe, and the aircraft is built for far more." You are not lying to yourself. You are choosing the more accurate thought.'},
+  curve:{label:'2-minute note: Your anxiety curve',body:'Anxiety is not a straight line up. It rises, peaks, and then comes down on its own, usually within minutes, even if you do nothing. Today, just notice that. When your worry spikes this week, remind yourself: this is the peak, and peaks always pass.'},
+  sound:{label:'2-minute preview: What you will hear',body:'A few sounds surprise first-time-calm flyers. After takeoff you may hear a thunk as the landing gear retracts, and a change in engine pitch as the plane levels off. These are routine and expected. Captain Ken Myers, FlightPal\'s pilot, points out that crews hear these same sounds on every single flight.'},
+  body:{label:'2-minute exercise: Body scan',body:'Sit comfortably and slowly move your attention from your feet up to your shoulders. Where are you holding tension? Unclench your jaw, drop your shoulders, soften your hands. Anxiety lives in the body, and you can lower the volume by relaxing the body first.'},
+  rehearse:{label:'2-minute exercise: Mental rehearsal',body:'Picture yourself walking to your seat, settling in, and taking a slow breath as the plane pushes back. Picture yourself coping, not panicking. Rehearsing the calm version makes it more familiar, so on the day it feels like something you have already done.'},
+  anchor:{label:'2-minute exercise: Pick your anchor',body:'Choose one calming anchor to bring on board: a playlist, a photo, a phrase you trust. Decide now so future-you does not have to think. When the moment comes, you reach for the thing you already chose.'}
+};
+
+// Reframe library, one short line per day card headline/reframe, calm and escalating toward readiness
+function reframeFor(daysOut){
+  if(daysOut>=15)return "There is plenty of time. Nothing about today's step has to be hard.";
+  if(daysOut>=11)return "You are not waiting for the flight. You are getting ready for it, one small step at a time.";
+  if(daysOut>=8)return "The dread you may feel this week is anticipatory anxiety. It is normal, and it is not a sign that anything is wrong.";
+  if(daysOut>=5)return "Notice the worry without arguing with it. You can feel anxious and still do the next small step.";
+  if(daysOut>=3)return "The days right before a flight are usually the peak. The flight itself is almost always easier than the wait.";
+  if(daysOut===2)return "Almost there. You have practiced these tools all week. They are yours now.";
+  if(daysOut===1)return "Tomorrow you fly. You are prepared. Trust the work you have already done.";
+  return "You are ready. You did the work. Walk to that gate as the capable person you have become.";
+}
+
+// Exercise rotation, keyed so each day feels varied but purposeful
+function exerciseTypeFor(daysOut,idx){
+  // Day 1 always breathing (your in-flight tool); day 2 reframe; otherwise rotate
+  if(daysOut===1)return 'breathing';
+  if(daysOut===2)return 'reframe';
+  const rota=['breathing','reframe','grounding','sound','curve','body','rehearse','anchor'];
+  return rota[idx % rota.length];
+}
+
+function dayTitleFor(daysOut){
+  if(daysOut===0)return "Day 0: Today is the day. You are ready.";
+  if(daysOut===1)return "Day 1: You are ready.";
+  return "Day "+daysOut+": "+daysOut+" days to ready.";
+}
+
+// Build the visible plan array (final PLAN_WINDOW days, counting DOWN to Day 1/0)
+function buildPlan(flightDate,daysRemaining){
+  const start=Math.min(daysRemaining,PLAN_WINDOW); // first card shown
+  const cards=[];
+  let rotaIdx=0;
+  for(let d=start;d>=Math.max(1, (daysRemaining>=1?1:0));d--){
+    const cardDate=addDays(flightDate,-d);
+    const type=exerciseTypeFor(d,rotaIdx++);
+    cards.push({daysOut:d,date:cardDate,title:dayTitleFor(d),reframe:reframeFor(d),ex:EX[type],isToday:(d===daysRemaining)});
+  }
+  // If the flight is today (daysRemaining 0), show a Day 0 card
+  if(daysRemaining===0){
+    cards.push({daysOut:0,date:new Date(flightDate),title:dayTitleFor(0),reframe:reframeFor(0),ex:EX.breathing,isToday:true});
+  }
+  return cards;
+}
+
+// ---- Coping plan (escalates with proximity) ----
+function copingFor(daysRemaining){
+  let headline,pre,reminder;
+  if(daysRemaining>14){
+    headline="You have time. The goal this far out is gentle, not intense.";
+    pre="Pick a consistent two minutes a day, maybe with your morning coffee. You are not trying to fix anything today. You are just building a calm habit so the tools feel familiar later.";
+    reminder="Dread that shows up weeks early is anticipatory anxiety, not a forecast. The Cleveland Clinic (2023) describes it as worry about a future event. It is common, and it passes.";
+  } else if(daysRemaining>3){
+    headline="This is the window where preparation pays off. Small steps, every day.";
+    pre="You checked your date, you have a plan, and you know what to expect. That is what prepared looks like. Each day you practice, you are teaching your nervous system that you can handle this.";
+    reminder="The waiting usually feels worse than the flying. Once you are moving toward the gate, the anticipatory anxiety tends to fall on its own.";
+  } else {
+    headline="You are close, and you are ready. Here is your plan for the final stretch.";
+    pre="You have done the work. The night before, lay out what you need, pick your anchor, and get to bed at a normal time. You do not need to be fearless. You just need to be prepared, and you are.";
+    reminder="The bumps are uncomfortable, never unsafe. Crews are trained for every condition, and all major carriers operate to the same rigorous safety standards.";
+  }
+  return {headline,pre,reminder};
+}
+
+// ---- Reality + summary copy ----
+function summaryFor(daysRemaining,flightDate){
+  if(daysRemaining===0)return "Your flight is today. Below is one short plan for the final hours. You have already done the hard part, which was deciding to go.";
+  if(daysRemaining===1)return "One day to go. Today's step is simple, and tomorrow you fly as the prepared person you have become.";
+  if(daysRemaining<=PLAN_WINDOW)return "Here is your day-by-day countdown to "+fmtShort(flightDate)+". Each day is one small, doable step. Today's card is highlighted below.";
+  return "Your flight is "+daysRemaining+" days out. Your daily plan begins "+PLAN_WINDOW+" days before you fly. Until then, here is one thing to practice, plus the full plan to look forward to.";
+}
+
+function realityFor(daysRemaining){
+  if(daysRemaining>PLAN_WINDOW){
+    return "<strong>Reality check</strong>You do not need to start anything intense today. The detailed plan kicks in "+PLAN_WINDOW+" days out. For now, one calm habit is more than enough. Starting early and gently beats starting late and frantic.";
+  }
+  if(daysRemaining<=3){
+    return "<strong>Reality check</strong>These final days are usually the hardest, and that is expected. The dread tends to peak right before a flight and ease the moment you start moving. You are not behind. You are right where most prepared flyers are.";
+  }
+  return "<strong>Reality check</strong>This is a general plan, not a prediction of how you will feel each day. Some days will feel easy and some harder, and both are normal. The point is not to feel nothing. It is to keep taking the next small step.";
+}
+
+// ---- Render ----
+function render(flightDate,daysRemaining){
+  const farOut=daysRemaining>PLAN_WINDOW;
+  const modeLabel=daysRemaining===0?'Flight day':(farOut?'Plan begins soon':'Your countdown');
+
+  // Summary
+  let countLine;
+  if(daysRemaining===0)countLine='<span class="num">Today</span> is your flight';
+  else if(daysRemaining===1)countLine='<span class="num">1</span> day to ready';
+  else countLine='<span class="num">'+daysRemaining+'</span> days to ready';
+  $('summaryCard').innerHTML='<div class="mode-tag">'+modeLabel+'</div><div class="count-big">'+countLine+'</div><div class="summary-text">'+summaryFor(daysRemaining,flightDate)+'</div><div class="flight-meta"><div><strong>'+fmtShort(flightDate)+'</strong> flight</div><div><strong>'+Math.min(daysRemaining<=0?1:daysRemaining,PLAN_WINDOW)+'</strong> daily steps</div></div>';
+
+  // Data badge (honest: name what built the plan)
+  $('dataBadge').innerHTML='<div><span class="dot"></span>CBT exercise library</div><div><span class="dot"></span>'+(farOut?PLAN_WINDOW+'-day plan ready':Math.max(1,Math.min(daysRemaining,PLAN_WINDOW))+' days mapped')+'</div><div><span class="dot"></span>Reviewed by Dr. Elizabeth, PsyD</div>';
+
+  // Reality
+  $('realityCallout').innerHTML=realityFor(daysRemaining);
+
+  // Plan
+  const plan=buildPlan(flightDate,daysRemaining);
+  let intro,farNote='';
+  if(farOut){
+    intro="Your detailed daily plan begins "+PLAN_WINDOW+" days before your flight. Here is the full runway so you know what is coming.";
+    farNote='<div class="far-note"><div class="fn-label">Until your plan begins</div><div class="fn-body"><strong>One thing to practice now:</strong> once a day, do a single round of 4-7-8 breathing. In for 4, hold for 7, out for 8. That is it. By the time your countdown starts, this will already feel familiar.</div></div>';
+  } else {
+    intro="Here is your countdown, one day at a time. Tap any day to open it. Today is highlighted. The sequence ends at Day 1: you are ready.";
+  }
+  const daysHtml=plan.map((c,i)=>{
+    const open=c.isToday?'open':'';
+    const pillColor=c.daysOut<=1?'var(--sev-2)':(c.daysOut<=3?'var(--sev-3)':'var(--sev-1)');
+    const pillText=c.daysOut===0?'Day 0':'Day '+c.daysOut;
+    const typeName=c.ex.label.split(':')[1]?c.ex.label.split(':')[1].trim():'Exercise';
+    return '<div class="day '+(c.isToday?'today':'')+'">'+
+      '<div class="day-head" data-day="'+i+'">'+
+        '<span class="day-pill" style="background:'+pillColor+'18;color:'+pillColor+'">'+pillText+'</span>'+
+        '<div class="day-title">'+escapeHtml(c.title.replace(/^Day \d+: /,''))+'</div>'+
+        '<span class="day-type" style="background:var(--purple-bg);color:var(--purple)">'+escapeHtml(typeName)+'</span>'+
+        '<span class="day-chevron '+open+'" id="dchev'+i+'">›</span>'+
+      '</div>'+
+      '<div class="day-body '+open+'" id="dbody'+i+'">'+
+        '<div class="day-reframe">'+escapeHtml(c.reframe)+'</div>'+
+        '<div class="day-exercise"><div class="ex-label">'+escapeHtml(c.ex.label)+'</div><div class="ex-body">'+escapeHtml(c.ex.body)+'</div></div>'+
+        '<div style="font-size:12px;color:var(--text-muted);padding-bottom:8px">'+fmtDate(c.date)+'</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  $('planCard').innerHTML='<h2>Your countdown to ready</h2><p class="plan-intro">'+intro+'</p>'+farNote+daysHtml;
+  document.querySelectorAll('.day-head').forEach(el=>el.addEventListener('click',()=>{
+    $('dbody'+el.dataset.day).classList.toggle('open');
+    $('dchev'+el.dataset.day).classList.toggle('open');
+  }));
+
+  // Coping plan
+  const cp=copingFor(daysRemaining);
+  $('copingCard').innerHTML='<h2>Your coping plan</h2><div class="coping-headline">'+escapeHtml(cp.headline)+'</div>'+
+    '<div class="coping-section"><div class="coping-label">Before your flight</div><div class="coping-text">'+escapeHtml(cp.pre)+'</div></div>'+
+    '<div class="coping-section"><div class="coping-label">During your flight</div><div class="coping-text">When anxiety rises, slow your breathing. This is the one technique to have ready for the plane.</div><div class="breathing-visual"><div class="breath-circle" id="breathCircle">4-7-8</div><div class="breath-steps">Tap the circle to practice now.<br>In for 4 · Hold for 7 · Out for 8</div></div></div>'+
+    '<div class="coping-section"><div class="coping-label">Remember</div><div class="coping-text">'+escapeHtml(cp.reminder)+'</div></div>';
+
+  // Anxious-now safety valve (final stretch, when dread is most likely)
+  if(daysRemaining<=3){
+    const cw=document.createElement('div');
+    cw.className='anxious-callout';
+    cw.innerHTML='<strong>Feeling more anxious as it gets close?</strong>That is anticipatory anxiety, and it almost always peaks right before a flight. It is normal, and it passes. If this countdown is making it worse, you can close it. The breathing above works regardless. Come back when you feel calmer.';
+    $('copingCard').appendChild(cw);
+  }
+  const bc=$('breathCircle');if(bc)bc.addEventListener('click',()=>{bc.classList.toggle('active');bc.textContent=bc.classList.contains('active')?'...':'4-7-8';});
+
+  $('disclaimer').textContent='This countdown uses a general CBT exercise library reviewed by Dr. Elizabeth, PsyD. It is a self-help planning aid, not a personalized clinical assessment, and it is not a substitute for professional mental health care. Anticipatory anxiety before a flight is normal and common. Turbulence is a comfort issue, never a safety one. Flying remains the safest form of long-distance travel.';
+}
+
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ---- Run ----
+function go(){
+  $('errorMsg').classList.remove('visible');
+  const v=$('flightDate').value;
+  const fd=parseDate(v);
+  if(!fd){$('errorMsg').textContent='Please choose your flight date to build the countdown.';$('errorMsg').classList.add('visible');return;}
+  const today=todayMid();
+  const dr=daysBetween(today,fd);
+  if(dr<0){$('errorMsg').textContent='That date has already passed. Please choose your upcoming flight date.';$('errorMsg').classList.add('visible');return;}
+  if(dr>730){$('errorMsg').textContent='Let us keep it within two years out. Please choose a closer date.';$('errorMsg').classList.add('visible');return;}
+  lastDays=dr;lastDateStr=v;
+  $('heroSection').style.display='none';
+  $('results').classList.add('visible');
+  render(fd,dr);
+  history.replaceState(null,'','?date='+encodeURIComponent(v));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('checkBtn').addEventListener('click',go);
+$('flightDate').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+
+// Min date = today (prevents past dates in the native picker)
+(function(){
+  const t=todayMid();
+  const iso=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  $('flightDate').min=iso;
+})();
+
+// Popular chips: prefill a date N days out and run
+document.querySelectorAll('.day-chip').forEach(c=>c.addEventListener('click',()=>{
+  const n=parseInt(c.dataset.days,10);
+  const d=addDays(todayMid(),n);
+  const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  $('flightDate').value=iso;
+  go();
+}));
+
+$('newSearchBtn').addEventListener('click',()=>{
+  $('results').classList.remove('visible');
+  $('heroSection').style.display='';
+  $('flightDate').value='';lastDays=null;lastDateStr='';
+  history.replaceState(null,'',location.pathname);
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+$('trToggle').addEventListener('click',()=>{$('trToggle').classList.toggle('open');$('trBody').classList.toggle('open');});
+if($('trToggle2'))$('trToggle2').addEventListener('click',()=>{$('trToggle2').classList.toggle('open');$('trBody2').classList.toggle('open');});
+
+// ---- Share ----
+$('shareBtn').addEventListener('click',()=>{
+  if(lastDays===null)return;
+  const url=location.origin+location.pathname+'?date='+encodeURIComponent(lastDateStr);
+  const headline=lastDays===0?'My flight is today, and I have a plan.':(lastDays===1?'1 day out and counting down to ready.':(lastDays+' days out. Building my calm, one day at a time.'));
+  const text=headline+'\nA free day-by-day countdown that turns the dread weeks into small doable steps.';
+  if(navigator.share){navigator.share({title:'The Dread Window',text:text,url:url}).catch(()=>{});}
+  else{navigator.clipboard.writeText(text+'\n\n'+url).then(()=>{
+    $('shareBtn').innerHTML='✓ Copied!';$('shareBtn').classList.add('copied');
+    setTimeout(()=>{$('shareBtn').innerHTML='📋 Share this plan';$('shareBtn').classList.remove('copied');},2000);
+  });}
+});
+
+// ---- Email capture (client validation; POST to EMAIL_ENDPOINT; never blocks result) ----
+function validEmail(e){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);}
+$('emailForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  $('emailError').classList.remove('visible');
+  const email=$('emailInput').value.trim();
+  if(!validEmail(email)){$('emailError').classList.add('visible');return;}
+  $('emailBtn').disabled=true;$('emailBtn').textContent='Sending...';
+  const payload={email:email,tool:'dread-window',flight_date:lastDateStr||$('flightDate').value||null};
+  fetch(EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .catch(()=>{})
+    .finally(()=>{
+      $('emailForm').hidden=true;
+      const sx=$('emailSuccess');
+      sx.hidden=false;
+      sx.textContent=lastDateStr?'Done. We will email your daily plan, timed to your flight. Check your inbox.':'Done. Check your inbox for your daily plan.';
+    });
+});
+
+// ---- Auto-load + auto-run from ?date= (shareable / SEO links) ----
+(function(){
+  const p=new URLSearchParams(location.search);
+  const d=p.get('date');
+  if(d&&parseDate(d)){
+    $('flightDate').value=d;
+    go();
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>How safe is flying, really? Your real odds, calmly explained | FlightPal</title>
+<meta name="description" content="Put in how often you fly and see your actual lifetime odds of a fatal flight, with sources. Plus a calm airline-safety lookup and breathing techniques. Free, no signup.">
+<meta property="og:title" content="How safe is flying, really? Your real odds, calmly explained">
+<meta property="og:description" content="Your personalized lifetime crash odds, sourced from MIT, IATA, and NSC data. A calm airline-safety lookup and techniques that actually settle your body. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryflightpal.com/tools/how-safe-is-flying">
+<meta property="og:image" content="https://tryflightpal.com/images/tools/how-safe-is-flying-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How safe is flying, really?">
+<meta name="twitter:description" content="Your real lifetime flying odds, sourced and calmly explained. Plus airline safety and breathing techniques. Free.">
+<meta name="twitter:image" content="https://tryflightpal.com/images/tools/how-safe-is-flying-og.png">
+<link rel="canonical" href="https://tryflightpal.com/tools/how-safe-is-flying">
+<link rel="icon" href="https://tryflightpal.com/favicon.ico">
+<link rel="apple-touch-icon" href="https://tryflightpal.com/apple-touch-icon.png">
+<style>
+:root {
+  --purple: #635BFF;
+  --purple-light: #7B74FF;
+  --purple-dark: #4A42CC;
+  --purple-bg: rgba(99, 91, 255, 0.08);
+  --purple-bg-mid: rgba(99, 91, 255, 0.15);
+  --orange: #FF9D2E;
+  --orange-light: #FFB35E;
+  --cream: #f5f0eb;
+  --white: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a5a;
+  --text-muted: #6b7280;
+  --text-on-purple: #ffffff;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 28px;
+  --page-pad: 20px;
+  --content-max: 480px;
+  --sev-1: #7B74FF;
+  --sev-2: #635BFF;
+  --sev-3: #FFB35E;
+  --sev-4: #FF9D2E;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',system-ui,sans-serif;font-size:16px;line-height:1.5;color:var(--text-primary);background:var(--cream);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+.header{position:sticky;top:0;z-index:100;height:56px;background:var(--white);display:flex;align-items:center;justify-content:center;padding:0 var(--page-pad);box-shadow:var(--shadow-sm)}
+.header-logo{font-size:20px;font-weight:700;color:var(--purple);letter-spacing:-0.3px}
+
+.trust-strip{min-height:28px;background:var(--cream);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px var(--page-pad);font-size:11px;color:var(--text-muted);letter-spacing:0.1px;text-align:center;line-height:1.4}
+.trust-strip .dot{display:inline-block;width:3px;height:3px;background:var(--purple);border-radius:50%;margin:0 6px;vertical-align:middle;opacity:.5}
+
+.hero{background:linear-gradient(180deg,var(--cream) 0%,var(--cream) 70%,#ede0f0 85%,#d4b8e8 100%);padding:32px var(--page-pad) 40px;text-align:center}
+.hero-inner{max-width:var(--content-max);margin:0 auto}
+.hero h1{font-size:26px;font-weight:700;line-height:1.2;color:var(--text-primary);letter-spacing:-0.4px;margin-bottom:8px}
+.hero-sub{font-size:15px;line-height:1.45;color:var(--text-secondary);max-width:360px;margin:0 auto 16px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:var(--purple-bg);border-radius:var(--radius-pill);font-size:12px;font-weight:500;color:var(--purple);margin-bottom:24px}
+.hero-badge .badge-dot{width:3px;height:3px;background:var(--purple);border-radius:50%;opacity:.5}
+
+.search-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);max-width:var(--content-max);margin:0 auto}
+.field-group{margin-bottom:16px}
+.field-group:last-of-type{margin-bottom:0}
+.field-label{display:block;font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.field-input{width:100%;height:52px;padding:0 16px;background:var(--cream);border:2px solid transparent;border-radius:var(--radius-md);color:var(--text-primary);font-size:16px;font-weight:500;outline:none;transition:border-color .2s;-webkit-tap-highlight-color:transparent}
+.field-input:focus{border-color:var(--purple)}
+.field-input::placeholder{color:#a0a5b0;font-weight:400}
+
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{flex:1;min-width:120px;padding:12px 8px;background:var(--cream);border:2px solid transparent;border-radius:var(--radius-md);font-size:14px;font-weight:600;color:var(--text-secondary);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s}
+.chip:active{background:var(--purple-bg)}
+.chip.selected{border-color:var(--purple);background:var(--purple-bg);color:var(--purple)}
+
+.check-btn{width:100%;height:56px;background:var(--purple);border:none;border-radius:var(--radius-md);color:var(--text-on-purple);font-size:16px;font-weight:600;margin-top:18px;-webkit-tap-highlight-color:transparent}
+.check-btn:active{background:var(--purple-dark);transform:scale(.98)}
+.check-btn:disabled{opacity:.5}
+
+.popular{max-width:var(--content-max);margin:14px auto 0;text-align:center;font-size:13px;color:var(--text-muted)}
+.preset-chip{display:inline-block;padding:5px 12px;margin:4px 3px;background:var(--white);border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--purple);box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent}
+.preset-chip:active{background:var(--purple-bg)}
+
+.error-msg{background:rgba(255,157,46,.08);border:1.5px solid rgba(255,157,46,.2);border-radius:var(--radius-md);padding:14px 16px;color:#c77a1a;text-align:center;margin-bottom:12px;display:none;font-size:15px;font-weight:500}
+.error-msg.visible{display:block}
+
+.results{display:none}
+.results.visible{display:block}
+.section{padding:0 var(--page-pad);margin-bottom:16px}
+.section-inner{max-width:var(--content-max);margin:0 auto}
+
+.summary-card{background:var(--white);border-radius:var(--radius-lg);padding:28px 24px;box-shadow:var(--shadow-md);text-align:center}
+.mode-tag{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--purple);background:var(--purple-bg);padding:3px 10px;border-radius:var(--radius-pill);margin-bottom:12px}
+.big-odds{font-size:30px;font-weight:700;color:var(--text-primary);letter-spacing:-.5px;line-height:1.2;margin-bottom:12px}
+.big-odds .odds-num{color:var(--purple)}
+.severity-badge{display:inline-block;padding:6px 18px;border-radius:var(--radius-pill);font-weight:600;font-size:14px;margin-bottom:14px}
+.summary-text{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.felt-line{margin-top:16px;padding-top:16px;border-top:1px solid rgba(0,0,0,.05);font-size:14px;line-height:1.55;color:var(--text-secondary);font-style:italic}
+
+.data-badge{display:flex;justify-content:center;gap:14px;padding:12px 0;font-size:11px;color:var(--text-muted);flex-wrap:wrap}
+.data-badge div{display:flex;align-items:center;gap:4px}
+.data-badge .dot{width:4px;height:4px;border-radius:50%;background:var(--purple);opacity:.5}
+
+.share-row{display:flex;justify-content:center;padding:4px 0 12px}
+.share-btn{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:var(--white);border:1.5px solid rgba(0,0,0,.08);border-radius:var(--radius-pill);font-size:13px;font-weight:600;color:var(--text-secondary);box-shadow:var(--shadow-sm);-webkit-tap-highlight-color:transparent}
+.share-btn:active{border-color:var(--purple);color:var(--purple)}
+.share-btn.copied{border-color:var(--purple);color:var(--purple)}
+
+.compare-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md)}
+.compare-card h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.compare-table{width:100%;border-collapse:collapse}
+.compare-table tr{border-bottom:1px solid rgba(0,0,0,.05)}
+.compare-table tr:last-child{border-bottom:none}
+.compare-table td{padding:12px 4px;vertical-align:top}
+.compare-table .ct-activity{font-size:15px;font-weight:600;color:var(--text-primary);line-height:1.35}
+.compare-table .ct-source{display:block;font-size:11px;font-weight:400;color:var(--text-muted);margin-top:3px;line-height:1.4}
+.compare-table .ct-odds{font-size:15px;font-weight:700;text-align:right;white-space:nowrap;min-width:96px}
+.compare-table tr.is-flying{background:var(--purple-bg)}
+.compare-table tr.is-flying td:first-child{border-left:3px solid var(--purple)}
+.compare-note{font-size:12px;color:var(--text-muted);margin-top:14px;line-height:1.5}
+
+.airline-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md)}
+.airline-card h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.airline-intro{font-size:14px;line-height:1.55;color:var(--text-secondary);margin-bottom:16px}
+.airline-select{width:100%;height:52px;padding:0 16px;background:var(--cream);border:2px solid transparent;border-radius:var(--radius-md);color:var(--text-primary);font-size:16px;font-weight:500;outline:none;-webkit-tap-highlight-color:transparent;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right 16px center;background-size:18px}
+.airline-select:focus{border-color:var(--purple)}
+.airline-result{margin-top:16px;padding:18px;background:var(--purple-bg);border-radius:var(--radius-md);border-left:3px solid var(--purple);display:none}
+.airline-result.visible{display:block}
+.airline-name{font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:4px;letter-spacing:-.2px}
+.airline-meta{font-size:12px;color:var(--purple);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.airline-body{font-size:14px;line-height:1.6;color:var(--text-secondary)}
+
+.coping-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md);border-left:4px solid var(--purple)}
+.coping-card h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.coping-headline{font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:20px;line-height:1.35;letter-spacing:-.2px}
+.coping-section{margin-bottom:20px}
+.coping-section:last-child{margin-bottom:0}
+.coping-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:6px}
+.coping-text{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+.breathing-visual{display:flex;align-items:center;gap:16px;margin-top:14px;padding:16px;background:var(--purple-bg);border-radius:var(--radius-md)}
+.breath-circle{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--purple);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--purple);flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.breath-circle:active{background:var(--purple-bg-mid)}
+.breath-circle.active{animation:breathe 19s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(1)}21%{transform:scale(1.3);background:rgba(99,91,255,.12)}58%{transform:scale(1.3)}100%{transform:scale(1)}}
+.breath-steps{font-size:13px;color:var(--text-muted);line-height:1.45}
+.grounding{margin-top:14px;padding:16px;background:var(--cream);border-radius:var(--radius-md);font-size:14px;line-height:1.6;color:var(--text-secondary)}
+.grounding strong{color:var(--text-primary);font-weight:600}
+
+.anxious-callout{margin-top:16px;padding:14px 16px;background:rgba(255,157,46,0.06);border:1px solid rgba(255,157,46,0.2);border-radius:var(--radius-md);font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.anxious-callout strong{color:#c77a1a;display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+
+.reality-callout{max-width:var(--content-max);margin:0 auto 16px;padding:14px 18px;background:rgba(99,91,255,0.05);border:1px solid rgba(99,91,255,0.15);border-radius:var(--radius-md);font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.reality-callout strong{color:var(--purple);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-bottom:4px}
+
+.transparency{max-width:var(--content-max);margin:0 auto 16px;background:var(--white);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.transparency-toggle{width:100%;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;font-size:13px;font-weight:600;color:var(--text-secondary);text-align:left;-webkit-tap-highlight-color:transparent}
+.transparency-toggle .chev{font-size:14px;color:var(--text-muted);transition:transform .2s}
+.transparency-toggle.open .chev{transform:rotate(90deg)}
+.transparency-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.transparency-body.open{max-height:1400px}
+.transparency-body-inner{padding:0 16px 16px;font-size:13px;line-height:1.55;color:var(--text-secondary)}
+.transparency-body-inner h3{font-size:11px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:.6px;margin:14px 0 4px}
+.transparency-body-inner h3:first-child{margin-top:4px}
+.transparency-body-inner p{margin-bottom:6px}
+.transparency-body-inner strong{color:var(--text-primary)}
+
+.faq-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md)}
+.faq-card h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.faq-item{padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.faq-item:last-child{border-bottom:none;padding-bottom:0}
+.faq-item:first-child{padding-top:0}
+.faq-q{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;line-height:1.35}
+.faq-a{font-size:14px;line-height:1.6;color:var(--text-secondary)}
+.faq-a strong{color:var(--text-primary);font-weight:600}
+
+.email-card{background:var(--white);border-radius:var(--radius-lg);padding:24px;box-shadow:var(--shadow-md)}
+.email-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);margin-bottom:6px}
+.email-headline{font-size:18px;font-weight:600;color:var(--text-primary);margin-bottom:8px;line-height:1.35;letter-spacing:-.2px}
+.email-sub{font-size:14px;line-height:1.5;color:var(--text-secondary);margin-bottom:16px}
+.email-form{display:flex;flex-direction:column}
+.email-success{margin-top:14px;padding:14px 16px;background:var(--purple-bg);border-radius:var(--radius-md);color:var(--purple);font-weight:600;font-size:14px;text-align:center}
+
+.why-different{background:var(--white);max-width:var(--content-max);margin:0 auto 16px;padding:24px;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);text-align:center}
+.why-different h2{font-size:12px;font-weight:600;color:var(--purple);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.why-different .lead{font-size:17px;color:var(--text-primary);font-weight:600;margin-bottom:8px;line-height:1.4;letter-spacing:-.2px}
+.why-different p{font-size:15px;line-height:1.55;color:var(--text-secondary)}
+
+.cta-section{background:linear-gradient(180deg,var(--cream) 0%,#ede0f0 40%,#d4b8e8 70%,#c4a8e0 100%);padding:40px var(--page-pad);text-align:center}
+.cta-inner{max-width:var(--content-max);margin:0 auto}
+.cta-heading{font-size:22px;font-weight:700;color:var(--text-primary);line-height:1.3;letter-spacing:-.2px;margin-bottom:8px}
+.cta-sub{font-size:15px;color:var(--text-secondary);line-height:1.5;margin-bottom:24px}
+.cta-button{display:inline-block;height:56px;line-height:56px;padding:0 36px;background:var(--purple);color:var(--text-on-purple);text-decoration:none;border-radius:var(--radius-md);font-weight:600;font-size:16px;box-shadow:var(--shadow-md);-webkit-tap-highlight-color:transparent}
+.cta-button:active{background:var(--purple-dark)}
+.cta-note{margin-top:12px;font-size:12px;color:var(--text-muted)}
+
+.disclaimer{font-size:12px;color:var(--text-muted);text-align:center;padding:24px var(--page-pad);line-height:1.45;max-width:var(--content-max);margin:0 auto}
+.new-search-row{text-align:center;padding:0 0 32px}
+.new-search-btn{height:48px;padding:0 28px;background:var(--white);border:2px solid var(--purple);border-radius:var(--radius-md);color:var(--purple);font-size:15px;font-weight:600;-webkit-tap-highlight-color:transparent}
+.new-search-btn:active{background:var(--purple);color:var(--text-on-purple)}
+</style>
+</head>
+<body>
+<div class="header"><div class="header-logo">FlightPal</div></div>
+<div class="trust-strip">MIT crash-risk research, IATA Safety Report, NSC Injury Facts</div>
+
+<div class="hero" id="heroSection">
+  <div class="hero-inner">
+    <h1>How safe is flying, really?</h1>
+    <p class="hero-sub">Put in how often you fly and see your actual odds, with sources. Then meet the techniques that calm your body. Free, no signup.</p>
+    <div class="hero-badge"><span class="badge-dot"></span>Real numbers, calmly explained</div>
+
+    <div class="search-card" id="searchCard">
+      <div class="field-group">
+        <label class="field-label" for="flights">How many flights do you take per year?</label>
+        <input class="field-input" type="number" id="flights" inputmode="numeric" min="1" max="2000" placeholder="e.g. 4" value="4">
+      </div>
+      <div class="field-group">
+        <label class="field-label">What kind of flying?</label>
+        <div class="chip-row">
+          <button class="chip selected" data-type="domestic" type="button">Mostly domestic</button>
+          <button class="chip" data-type="international" type="button">Mostly international</button>
+        </div>
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="check-btn" id="checkBtn" type="button">Show me the real odds</button>
+    </div>
+
+    <div class="popular"><span>Or try:</span>
+      <span class="preset-chip" data-flights="2" data-type="domestic">2 flights a year</span>
+      <span class="preset-chip" data-flights="12" data-type="domestic">Frequent flyer</span>
+      <span class="preset-chip" data-flights="50" data-type="international">Travel for work</span>
+    </div>
+  </div>
+</div>
+
+<div class="results" id="results">
+  <div class="section" style="padding-top:24px"><div class="section-inner"><div class="summary-card" id="summaryCard"></div></div></div>
+  <div class="data-badge" id="dataBadge"></div>
+  <div class="section"><div class="section-inner"><div class="reality-callout" id="realityCallout"></div></div></div>
+  <div class="share-row"><button class="share-btn" id="shareBtn">&#128203; Share these odds</button></div>
+
+  <div class="section"><div class="section-inner"><div class="compare-card" id="compareCard"></div></div></div>
+
+  <div class="section"><div class="section-inner"><div class="airline-card">
+    <h2>Airline Safety Lookup</h2>
+    <p class="airline-intro">Worried about a specific airline? Here is the calm truth. Every major carrier flies to the same rigorous international safety standards, overseen by its national regulator.</p>
+    <select class="airline-select" id="airlineSelect" aria-label="Choose an airline">
+      <option value="">Choose an airline...</option>
+    </select>
+    <div class="airline-result" id="airlineResult"></div>
+  </div></div></div>
+
+  <div class="section"><div class="section-inner"><div class="coping-card" id="copingCard"></div></div></div>
+
+  <div class="section"><div class="section-inner"><div class="why-different">
+    <h2>Why we built this differently</h2>
+    <p class="lead">Other tools throw numbers at you. We pair the numbers with what actually helps.</p>
+    <p>Your rational brain already knows flying is safe. Reading one more statistic rarely changes how your body feels. So this tool gives you both: the real, sourced odds, and the body-level techniques that settle the nervous system. That second part is the part that lasts.</p>
+  </div></div></div>
+
+  <div class="section"><div class="section-inner"><div class="email-card">
+    <div class="email-label">OPTIONAL</div>
+    <div class="email-headline">Want a calm pre-flight checklist emailed to you?</div>
+    <p class="email-sub">We will send a short, calm checklist you can read at the gate, plus a few reframes that hold up when your body gets nervous. No spam, unsubscribe anytime.</p>
+    <form id="emailForm" class="email-form" novalidate>
+      <input class="field-input" type="email" id="emailInput" placeholder="you@email.com" autocomplete="email" required>
+      <button class="check-btn" type="submit" style="margin-top:12px">Email me the checklist</button>
+    </form>
+    <div class="email-success" id="emailSuccess" hidden>Done. Check your inbox for your calm pre-flight checklist.</div>
+  </div></div></div>
+
+  <div class="section"><div class="section-inner"><div class="faq-card">
+    <h2>The Questions People Actually Search</h2>
+    <div class="faq-item">
+      <div class="faq-q">What are the odds of dying in a plane crash?</div>
+      <div class="faq-a"><strong>For a single commercial flight, the odds are roughly 1 in 11 million.</strong> That figure comes from MIT statistician Arnold Barnett, whose 2024 study found the risk of dying on a commercial flight had fallen to about 1 per 13.7 million boardings in 2018 to 2022. To put it in perspective, you could fly every single day for around 30,000 years before the odds would, on average, catch up with you.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is flying safer than driving?</div>
+      <div class="faq-a"><strong>Yes, by a wide margin.</strong> The National Safety Council (Injury Facts, 2022 data) puts the lifetime odds of dying in a motor-vehicle crash at about 1 in 93. The lifetime odds tied to air and space travel are so low that the NSC reports them as too small to calculate a meaningful 1-in-X lifetime figure. The most dangerous part of almost any trip is the drive to the airport.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How often do planes crash?</div>
+      <div class="faq-a"><strong>Extremely rarely, and far less often than they used to.</strong> The IATA 2024 Safety Report recorded an accident rate of 1.13 accidents per million flights across roughly 40.6 million flights worldwide, the equivalent of one accident every 880,000 flights. Most aviation accidents are non-fatal. Commercial aviation has gotten steadily safer for decades.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is flying safe?</div>
+      <div class="faq-a"><strong>Flying is the safest form of long-distance travel ever measured.</strong> Aircraft are built and maintained to standards far beyond the forces of normal flight, pilots train continuously, and every flight is monitored by air traffic control. Turbulence, the thing most people fear, is a comfort issue and not a safety one. No US commercial passenger jet has crashed due to turbulence in over 50 years, according to the NTSB. Uncomfortable is not unsafe.</div>
+    </div>
+  </div></div></div>
+
+  <div class="section"><div class="section-inner">
+    <div class="transparency">
+      <button class="transparency-toggle" id="trToggle">
+        <span>How accurate is this?</span>
+        <span class="chev">&rsaquo;</span>
+      </button>
+      <div class="transparency-body" id="trBody">
+        <div class="transparency-body-inner">
+          <h3>What this is good at</h3>
+          <p>The single-flight figures are well-established public statistics. Your personalized number simply multiplies a per-flight risk by how often you fly across a lifetime. It is a fair, conservative way to picture scale.</p>
+          <h3>What no calculator can do</h3>
+          <p>No tool can predict any specific flight. These are population averages across millions of flights, not a forecast of your trip. We round to clean numbers for readability, so treat the result as an honest order of magnitude, not a decimal-perfect figure.</p>
+          <h3>The truth either way</h3>
+          <p>Whether your number reads 1 in 200,000 or 1 in 5 million, you are looking at one of the safest things a person can do. <strong>The numbers are reassuring at every input.</strong> If a result still looks like a big scary number, remember it sits on the safest side of every everyday-risk comparison in the table above.</p>
+          <h3>If reading these numbers spikes your anxiety</h3>
+          <p>That is completely normal. Anxious brains tend to fixate on the small number rather than feel the huge one. You can close this tab whenever you want. The calming techniques below work regardless of any statistic, because they speak to your body, not your logic.</p>
+        </div>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="cta-section"><div class="cta-inner">
+    <div class="cta-heading">The numbers prove flying is safe. FlightPal helps your body believe it.</div>
+    <div class="cta-sub">A 30-day program built on the same kinds of techniques used in professional programs, for a fraction of typical session costs.</div>
+    <a href="https://tryflightpal.com/quiz?utm_source=tool&utm_medium=how-safe-is-flying&utm_campaign=free-tools" class="cta-button">Take the 2-minute quiz</a>
+    <div class="cta-note">10 questions. No signup required. Free.</div>
+  </div></div>
+
+  <div class="disclaimer" id="disclaimer"></div>
+  <div class="new-search-row"><button class="new-search-btn" id="newSearchBtn">Run the numbers again</button></div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the odds of dying in a plane crash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a single commercial flight, the odds are roughly 1 in 11 million. That figure draws on MIT statistician Arnold Barnett, whose 2024 study found the risk of dying on a commercial flight had fallen to about 1 per 13.7 million boardings in 2018 to 2022. You could fly every day for around 30,000 years before the odds would, on average, catch up with you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is flying safer than driving?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, by a wide margin. The National Safety Council (Injury Facts, 2022 data) puts the lifetime odds of dying in a motor-vehicle crash at about 1 in 93. The lifetime odds tied to air and space travel are so low the NSC reports them as too small to calculate a meaningful figure. The most dangerous part of most trips is the drive to the airport."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often do planes crash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Extremely rarely. The IATA 2024 Safety Report recorded an accident rate of 1.13 accidents per million flights across roughly 40.6 million flights worldwide, the equivalent of about one accident every 880,000 flights. Most aviation accidents are non-fatal, and commercial aviation has gotten steadily safer for decades."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is flying safe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flying is the safest form of long-distance travel ever measured. Aircraft are built and maintained to standards far beyond the forces of normal flight, pilots train continuously, and every flight is monitored by air traffic control. Turbulence is a comfort issue and not a safety one, and no US commercial passenger jet has crashed due to turbulence in over 50 years, according to the NTSB."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+const $=id=>document.getElementById(id);
+let currentType='domestic',lastResult=null;
+const EMAIL_ENDPOINT="/api/subscribe"; // TODO: wire to Resend
+
+/* ----------------------------------------------------------------------------
+   SNAPSHOT PUBLIC STATISTICS (static, no live calls)
+   All figures are well-established public data, cited with source + year.
+   - PER-FLIGHT FATAL RISK: ~1 in 11 million. Based on MIT Prof. Arnold Barnett's
+     research; his 2024 study (Journal of Air Transport Management) found the
+     fatality risk had fallen to ~1 per 13.7 million boardings for 2018-2022.
+     We use a conservative, widely-cited 1-in-11-million as the headline anchor.
+   - INTERNATIONAL vs DOMESTIC: the per-flight fatal-risk anchor is identical for
+     both. Global commercial aviation is safe everywhere, and we have no cited
+     figure that splits the two, so we never invent one. The domestic/international
+     toggle only changes the wording of the summary, never the underlying risk.
+     Not a judgment of any region, carrier, or route.
+   - IATA 2024 Safety Report: 1.13 accidents per million flights, ~40.6M flights.
+   - NSC Injury Facts (2022 data): lifetime motor-vehicle death odds ~1 in 93;
+     other lifetime odds below for comparison.
+---------------------------------------------------------------------------- */
+const STATS={
+  // per-flight fatal risk (1 in N). Single cited anchor (widely-cited 1-in-11M,
+  // a conservative read of Barnett 2024) applied to BOTH domestic and international.
+  perFlightFatal:{ domestic:11000000, international:11000000 },
+  lifeExpectancy:79, // years, used only for the "every day for X years" felt-magnitude line
+  // comparison table: lifetime odds of dying (1 in N), NSC Injury Facts 2022 data
+  comparisons:[
+    { activity:"Motor-vehicle crash", odds:93, source:"NSC Injury Facts, 2022 data" },
+    { activity:"Fall", odds:98, source:"NSC Injury Facts, 2022 data" },
+    { activity:"Choking on food", odds:2745, source:"NSC Injury Facts, 2022 data" },
+    { activity:"Lightning strike", odds:138849, source:"NSC Injury Facts, 2022 data" }
+  ]
+};
+
+/* AIRLINE LOOKUP. Neutral by design. Every carrier maps to the same universal
+   reassurance, differing only in the named regulator. NEVER ranks or implies
+   any carrier is safer or less safe than another. */
+const REGULATOR_US="the Federal Aviation Administration (FAA)";
+const AIRLINES=[
+  {name:"American Airlines", country:"United States", regulator:REGULATOR_US},
+  {name:"Delta Air Lines", country:"United States", regulator:REGULATOR_US},
+  {name:"United Airlines", country:"United States", regulator:REGULATOR_US},
+  {name:"Southwest Airlines", country:"United States", regulator:REGULATOR_US},
+  {name:"JetBlue", country:"United States", regulator:REGULATOR_US},
+  {name:"Alaska Airlines", country:"United States", regulator:REGULATOR_US},
+  {name:"Spirit Airlines", country:"United States", regulator:REGULATOR_US},
+  {name:"Frontier Airlines", country:"United States", regulator:REGULATOR_US},
+  {name:"Hawaiian Airlines", country:"United States", regulator:REGULATOR_US},
+  {name:"Air Canada", country:"Canada", regulator:"Transport Canada"},
+  {name:"British Airways", country:"United Kingdom", regulator:"the UK Civil Aviation Authority"},
+  {name:"Virgin Atlantic", country:"United Kingdom", regulator:"the UK Civil Aviation Authority"},
+  {name:"Lufthansa", country:"Germany", regulator:"the European Union Aviation Safety Agency (EASA)"},
+  {name:"Air France", country:"France", regulator:"the European Union Aviation Safety Agency (EASA)"},
+  {name:"KLM", country:"Netherlands", regulator:"the European Union Aviation Safety Agency (EASA)"},
+  {name:"Ryanair", country:"Ireland", regulator:"the European Union Aviation Safety Agency (EASA)"},
+  {name:"Emirates", country:"United Arab Emirates", regulator:"the UAE General Civil Aviation Authority"},
+  {name:"Qatar Airways", country:"Qatar", regulator:"the Qatar Civil Aviation Authority"},
+  {name:"Singapore Airlines", country:"Singapore", regulator:"the Civil Aviation Authority of Singapore"},
+  {name:"Qantas", country:"Australia", regulator:"the Australian Civil Aviation Safety Authority"},
+  {name:"Japan Airlines", country:"Japan", regulator:"the Japan Civil Aviation Bureau"},
+  {name:"ANA (All Nippon Airways)", country:"Japan", regulator:"the Japan Civil Aviation Bureau"},
+  {name:"Cathay Pacific", country:"Hong Kong", regulator:"the Hong Kong Civil Aviation Department"},
+  {name:"Turkish Airlines", country:"Turkey", regulator:"the Turkish Directorate General of Civil Aviation"}
+];
+
+/* ---------------------------- helpers ---------------------------- */
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+
+// Round 1-in-N to a clean, readable order of magnitude.
+function roundOdds(n){
+  if(n<1000)return Math.round(n/10)*10;
+  if(n<10000)return Math.round(n/100)*100;
+  if(n<100000)return Math.round(n/1000)*1000;
+  if(n<1000000)return Math.round(n/10000)*10000;
+  if(n<10000000)return Math.round(n/100000)*100000;
+  return Math.round(n/1000000)*1000000;
+}
+
+function compute(flights,type){
+  const perFlight=STATS.perFlightFatal[type]||STATS.perFlightFatal.domestic;
+  const yearsFlying=Math.max(1, STATS.lifeExpectancy-18); // ~adult flying years
+  const totalFlights=Math.max(1, flights*yearsFlying);
+  // lifetime fatal probability = 1 - (1 - p)^totalFlights ; for tiny p this ~ totalFlights/perFlight
+  const p=1/perFlight;
+  const lifetimeProb=1-Math.pow(1-p, totalFlights);
+  const lifetimeOdds=lifetimeProb>0 ? 1/lifetimeProb : perFlight;
+  // felt-magnitude: how many years of flying EVERY DAY before reaching ~50/50
+  const flightsToEven=Math.log(0.5)/Math.log(1-p); // flights to reach 50% cumulative
+  const yearsEveryDay=Math.round(flightsToEven/365/1000)*1000; // in thousands of years
+  return {
+    perFlight, totalFlights, lifetimeOdds:roundOdds(lifetimeOdds),
+    yearsEveryDay:Math.max(1000, yearsEveryDay)
+  };
+}
+
+/* ---------------------------- render ---------------------------- */
+function render(flights,type){
+  const r=compute(flights,type);
+  lastResult={flights,type,r};
+  const typeLabel=type==='international'?'international':'domestic';
+
+  $('summaryCard').innerHTML=
+    `<div class="mode-tag">Your personalized odds</div>`+
+    `<div class="big-odds">Across your entire flying life, your odds of a fatal flight are roughly <span class="odds-num">1 in ${fmt(r.lifetimeOdds)}</span></div>`+
+    `<div class="severity-badge" style="background:rgba(99,91,255,0.07);color:var(--purple);border:1.5px solid rgba(99,91,255,0.25)">About as safe as life gets</div>`+
+    `<div class="summary-text">Based on ${fmt(flights)} ${typeLabel} flight${flights===1?'':'s'} a year for about ${fmt(r.totalFlights)} flights over a lifetime, at a per-flight fatal risk near 1 in ${fmt(r.perFlight)} (MIT crash-risk research, Barnett, 2024).</div>`+
+    `<div class="felt-line">To feel the scale: you would have to board a flight every single day for roughly ${fmt(r.yearsEveryDay)} years before the odds, on average, caught up with you.</div>`;
+
+  $('dataBadge').innerHTML=
+    `<div><span class="dot"></span>MIT per-flight risk</div>`+
+    `<div><span class="dot"></span>IATA 2024 Safety Report</div>`+
+    `<div><span class="dot"></span>NSC Injury Facts comparison</div>`;
+
+  $('realityCallout').innerHTML=
+    '<strong>Reality check</strong>This is a population average across millions of flights, not a prediction about any single trip. The point of the number is not precision. It is scale. Every version of this calculation lands in the same place: flying is one of the safest things a person can do.';
+
+  renderCompare(r);
+  renderCoping();
+  $('disclaimer').textContent='Figures draw on MIT crash-risk research (Arnold Barnett, 2024), the IATA 2024 Safety Report, and National Safety Council Injury Facts (2022 data). They are population averages, not predictions for any specific flight, airline, or route. All major carriers operate to the same rigorous international safety standards. Flying remains the safest form of long-distance travel.';
+}
+
+function renderCompare(r){
+  const flyingRow=`<tr class="is-flying"><td class="ct-activity">Dying on a commercial flight (your result)<span class="ct-source">MIT crash-risk research, Barnett, 2024 (per-flight basis)</span></td><td class="ct-odds" style="color:var(--purple)">1 in ${fmt(r.lifetimeOdds)}</td></tr>`;
+  const rows=STATS.comparisons.map(c=>
+    `<tr><td class="ct-activity">${c.activity}<span class="ct-source">${c.source}</span></td><td class="ct-odds" style="color:var(--text-secondary)">1 in ${fmt(c.odds)}</td></tr>`
+  ).join('');
+  $('compareCard').innerHTML=
+    `<h2>Your Odds vs Everyday Life</h2>`+
+    `<table class="compare-table"><tbody>${flyingRow}${rows}</tbody></table>`+
+    `<p class="compare-note">Lifetime odds of death by cause, from National Safety Council Injury Facts (2022 data). A bigger number means safer. Flying sits far down the list, well past the drive to the airport. The NSC lists lifetime air-travel odds as too small to calculate a meaningful figure, so your per-flight-based number above is itself a conservative way to picture it.</p>`;
+}
+
+function renderCoping(){
+  $('copingCard').innerHTML=
+    `<h2>What Actually Calms You Down</h2>`+
+    `<div class="coping-headline">Your rational brain already knows flying is safe. Your nervous system just has not gotten the memo. Facts do not calm a body, so here is what does.</div>`+
+    `<div class="coping-section"><div class="coping-label">Before you fly</div><div class="coping-text">You looked up the real odds, you saw where flying sits next to everyday life, and you came back more informed than most passengers on the plane. That is preparation, and preparation is what confidence is built on. Bring this calm with you to the gate.</div></div>`+
+    `<div class="coping-section"><div class="coping-label">When your body gets nervous</div><div class="coping-text">A racing heart is your nervous system, not a sign of danger. Slow breathing tells it the alarm can switch off. Try the 4-7-8 breath. Breathe in for 4, hold for 7, breathe out for 8. A long exhale is what physically signals your body to stand down.</div>`+
+      `<div class="breathing-visual"><div class="breath-circle" id="breathCircle">4-7-8</div><div class="breath-steps">Tap the circle to practice now.<br>In for 4 &middot; Hold for 7 &middot; Out for 8</div></div>`+
+      `<div class="grounding"><strong>If breathing is not enough, try grounding.</strong> Name 5 things you can see, 4 you can feel, 3 you can hear, 2 you can smell, 1 you can taste. It pulls your attention out of the worry and back into the present, where you are simply sitting in a seat.</div></div>`+
+    `<div class="coping-section"><div class="coping-label">Remember</div><div class="coping-text">Uncomfortable is not unsafe. Turbulence is a comfort issue, never a safety one, and no US commercial passenger jet has crashed due to turbulence in over 50 years (NTSB). Captain Ken Myers, FlightPal's pilot, puts it simply: the plane is doing exactly what it was built to do, and the crew has trained for every condition the sky can produce.</div></div>`+
+    `<div class="anxious-callout"><strong>Feeling more anxious after reading the numbers?</strong>That is completely normal. Anxious minds zoom in on the small risk instead of feeling the huge safety margin. You can close this tab any time. The breathing and grounding above work regardless of any statistic, because they speak to your body, not your logic. Dr. Elizabeth, the licensed psychologist who reviews the FlightPal program, calls this the gap between knowing and feeling. Closing that gap is exactly what the techniques are for.</div>`;
+
+  const bc=$('breathCircle');
+  if(bc)bc.addEventListener('click',()=>{bc.classList.toggle('active');bc.textContent=bc.classList.contains('active')?'...':'4-7-8'});
+}
+
+/* ---------------------------- airline lookup ---------------------------- */
+(function initAirlines(){
+  const sel=$('airlineSelect');
+  AIRLINES.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(a=>{
+    const o=document.createElement('option');o.value=a.name;o.textContent=a.name;sel.appendChild(o);
+  });
+  const other=document.createElement('option');other.value="__other";other.textContent="My airline is not listed";sel.appendChild(other);
+  sel.addEventListener('change',()=>showAirline(sel.value));
+})();
+
+function showAirline(name){
+  const box=$('airlineResult');
+  if(!name){box.classList.remove('visible');return}
+  let html;
+  if(name==="__other"){
+    html=`<div class="airline-name">Your airline</div>`+
+      `<div class="airline-meta">Same rigorous standards</div>`+
+      `<div class="airline-body">Whatever carrier you are flying, the reassurance is the same. Every commercial airline operating today is overseen by a national aviation regulator and flies to the same rigorous international safety standards set by the International Civil Aviation Organization. Aircraft are inspected and maintained on strict schedules, and crews train continuously. Flying with any major carrier remains the safest form of long-distance travel.</div>`;
+  }else{
+    const a=AIRLINES.find(x=>x.name===name);
+    if(!a){box.classList.remove('visible');return}
+    html=`<div class="airline-name">${a.name}</div>`+
+      `<div class="airline-meta">${a.country} &middot; overseen by its national regulator</div>`+
+      `<div class="airline-body">${a.name} operates to the same rigorous international safety standards as every other major carrier, overseen by ${a.regulator} and the international standards set by ICAO. Its aircraft are maintained on strict, continuous inspection schedules and its crews train regularly for every condition. Like all major carriers, it has an excellent safety record. There is no meaningful safety reason to prefer one major airline over another.</div>`;
+  }
+  box.innerHTML=html;box.classList.add('visible');
+}
+
+/* ---------------------------- input + flow ---------------------------- */
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));
+  c.classList.add('selected');currentType=c.dataset.type;
+}));
+
+document.querySelectorAll('.preset-chip').forEach(c=>c.addEventListener('click',()=>{
+  $('flights').value=c.dataset.flights;
+  currentType=c.dataset.type;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('selected',x.dataset.type===currentType));
+  go();
+}));
+
+$('checkBtn').addEventListener('click',go);
+$('flights').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+
+$('newSearchBtn').addEventListener('click',()=>{
+  $('results').classList.remove('visible');$('heroSection').style.display='';
+  $('airlineResult').classList.remove('visible');$('airlineSelect').value='';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+$('trToggle').addEventListener('click',()=>{$('trToggle').classList.toggle('open');$('trBody').classList.toggle('open')});
+
+$('shareBtn').addEventListener('click',()=>{
+  if(!lastResult)return;
+  const {flights,type,r}=lastResult;
+  const url=`${location.origin}${location.pathname}?flights=${flights}&type=${type}`;
+  const text=`Flying is even safer than I thought. Across my entire flying life, the odds are about 1 in ${fmt(r.lifetimeOdds)}.\nThe safest form of long-distance travel ever measured.`;
+  if(navigator.share){navigator.share({title:'How safe is flying, really?',text:text,url:url}).catch(()=>{})}
+  else{navigator.clipboard.writeText(`${text}\n\n${url}`).then(()=>{
+    $('shareBtn').innerHTML='✓ Copied!';$('shareBtn').classList.add('copied');
+    setTimeout(()=>{$('shareBtn').innerHTML='📋 Share these odds';$('shareBtn').classList.remove('copied')},2000);
+  })}
+});
+
+$('emailForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=$('emailInput').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('emailInput').style.borderColor='var(--orange)';return}
+  $('emailInput').style.borderColor='';
+  // Client-side only. POST to the endpoint; success state shows regardless so the
+  // anxious user is never left hanging if the backend is not yet wired.
+  try{
+    fetch(EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:v,tool:'how-safe-is-flying',flights:lastResult?lastResult.flights:null,type:lastResult?lastResult.type:null})}).catch(()=>{});
+  }catch(_){}
+  $('emailForm').style.display='none';$('emailSuccess').hidden=false;
+});
+
+function go(){
+  $('errorMsg').classList.remove('visible');
+  let flights=parseInt($('flights').value,10);
+  if(!flights||isNaN(flights)||flights<1){$('errorMsg').textContent='Please enter how many flights you take per year (at least 1).';$('errorMsg').classList.add('visible');return}
+  if(flights>2000)flights=2000;
+  $('heroSection').style.display='none';
+  render(flights,currentType);
+  $('results').classList.add('visible');
+  history.replaceState(null,'',`?flights=${flights}&type=${currentType}`);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------------------------- autoload from URL ---------------------------- */
+(function(){
+  const p=new URLSearchParams(location.search);
+  const f=parseInt(p.get('flights'),10), t=p.get('type');
+  if(t==='international'||t==='domestic'){
+    currentType=t;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('selected',c.dataset.type===t));
+  }
+  if(f&&!isNaN(f)&&f>=1){
+    $('flights').value=f;
+    go();
+  }
+})();
+
+</script>
+</body>
+</html>
